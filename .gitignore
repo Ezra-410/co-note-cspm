@@ -27,3 +27,9 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tf.bak
+.terraform/
+*.tfvars
