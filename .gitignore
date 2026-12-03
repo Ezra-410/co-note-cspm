@@ -33,3 +33,9 @@ terraform.rc
 *.tf.bak
 .terraform/
 *.tfvars
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tf.bak
+.terraform/
+*.tfvars

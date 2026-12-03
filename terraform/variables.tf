@@ -50,3 +50,9 @@ variable "github_oidc_sub_prefix" {
   type        = string
   default     = "repo:Ezra-410@186315605/co-note-cspm@1462202519"
 }
+
+variable "db_password" {
+  description = "RDS master password (kept in terraform.tfvars, never committed)"
+  type        = string
+  sensitive   = true
+}

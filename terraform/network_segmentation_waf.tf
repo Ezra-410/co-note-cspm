@@ -117,7 +117,7 @@ resource "aws_db_instance" "postgres" {
   storage_encrypted      = true
   db_name                = "conotedb"
   username               = "conoteadmin"
-  password               = "CoNoteLab2026Secure!"
+  password               = var.db_password
   db_subnet_group_name   = aws_db_subnet_group.conote.name
   vpc_security_group_ids = [aws_security_group.db.id]
   publicly_accessible    = false
