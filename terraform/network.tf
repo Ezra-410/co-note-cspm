@@ -56,14 +56,7 @@ resource "aws_security_group" "web" {
   tags        = { Name = "conote-web-sg", Exposure = "public-intended" }
 }
 
-resource "aws_vpc_security_group_ingress_rule" "web_http" {
-  security_group_id = aws_security_group.web.id
-  description       = "HTTP (redirect to HTTPS)"
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "tcp"
-  from_port         = 80
-  to_port           = 80
-}
+# Removed in Lab 04 M5: HTTP enters exclusively via WAF-protected ALB
 
 resource "aws_vpc_security_group_ingress_rule" "web_https" {
   security_group_id = aws_security_group.web.id

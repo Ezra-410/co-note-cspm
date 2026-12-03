@@ -7,7 +7,7 @@ variable "region" {
 variable "admin_profile" {
   description = "AWS CLI profile used to create the environment (ezra-admin)"
   type        = string
-  default     = "conote-admin"
+  default     = null
 }
 
 variable "admin_user_name" {

@@ -14,3 +14,16 @@ data/
 logs/
 dashboard/.powerpipe/
 dashboard/mod.pp.bak
+
+# Terraform state, binaries & plans (contains sensitive DB credentials)
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
