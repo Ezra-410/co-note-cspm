@@ -39,3 +39,4 @@ terraform.rc
 *.tf.bak
 .terraform/
 *.tfvars
+registers.bak-*/
