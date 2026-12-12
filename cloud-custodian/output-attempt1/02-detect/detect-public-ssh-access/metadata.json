@@ -1,0 +1,90 @@
+{
+  "policy": {
+    "name": "detect-public-ssh-access",
+    "resource": "aws.security-group",
+    "description": "Identify security groups allowing SSH access from the public internet. NIST SP 800-53 SC-7 / AC-17 - CIS AWS 5.2/5.3\n",
+    "filters": [
+      {
+        "or": [
+          {
+            "type": "ingress",
+            "IpProtocol": "tcp",
+            "Ports": [
+              22
+            ],
+            "Cidr": {
+              "value": "0.0.0.0/0",
+              "key": "CidrIp"
+            }
+          },
+          {
+            "type": "ingress",
+            "IpProtocol": "tcp",
+            "Ports": [
+              22
+            ],
+            "CidrV6": {
+              "value": "::/0"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "2a3002ac-1e8c-4547-b6d5-8a35cc345143",
+    "start": 1795075302.6633973,
+    "end_time": 1795075302.695771,
+    "duration": 0.032373666763305664
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/02-detect",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T09:01:42.695588",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T09:01:42.695603",
+      "Value": 0.0014185905456542969,
+      "Unit": "Seconds"
+    }
+  ]
+}

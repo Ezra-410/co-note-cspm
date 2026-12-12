@@ -1,0 +1,12 @@
+{
+  "conote_cspm": {
+    "github.com/turbot/steampipe-mod-aws-compliance": {
+      "version": "1.14.0",
+      "name": "github.com/turbot/steampipe-mod-aws-compliance",
+      "commit": "8e916f3874f30f45c46cf9d7892e84daf63518f6",
+      "git_ref": "refs/tags/v1.14.0",
+      "struct_version": 20240429,
+      "alias": "aws_compliance"
+    }
+  }
+}

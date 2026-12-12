@@ -1,0 +1,54 @@
+[
+  {
+    "Path": "/",
+    "UserName": "Ezra",
+    "UserId": "AIDARLPXLULUPMWPHNHNH",
+    "Arn": "arn:aws:iam::093397426920:user/Ezra",
+    "CreateDate": "2026-11-17T09:02:33+00:00",
+    "PasswordLastUsed": "2026-11-18T01:15:00+00:00",
+    "c7n:Policies": [
+      {
+        "PolicyName": "AdministratorAccess",
+        "PolicyId": "ANPAIWMBCKSKIEE64ZLYK",
+        "Arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 1,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "Description": "Provides full access to AWS services and resources.",
+        "CreateDate": "2015-02-06T18:39:46+00:00",
+        "UpdateDate": "2015-02-06T18:39:46+00:00",
+        "Tags": []
+      },
+      {
+        "PolicyName": "SecurityAudit",
+        "PolicyId": "ANPAIX2T3QCXHR2OGGCTO",
+        "Arn": "arn:aws:iam::aws:policy/SecurityAudit",
+        "Path": "/",
+        "DefaultVersionId": "v95",
+        "AttachmentCount": 4,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "Description": "The security audit template grants access to read security configuration metadata. It is useful for software that audits the configuration of an AWS account.",
+        "CreateDate": "2015-02-06T18:41:01+00:00",
+        "UpdateDate": "2026-11-13T14:07:08+00:00",
+        "Tags": []
+      },
+      {
+        "PolicyName": "IAMUserChangePassword",
+        "PolicyId": "ANPAJ4L4MM2A7QIEB56MS",
+        "Arn": "arn:aws:iam::aws:policy/IAMUserChangePassword",
+        "Path": "/",
+        "DefaultVersionId": "v5",
+        "AttachmentCount": 1,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "Description": "Provides the ability for an IAM user to change their own password.",
+        "CreateDate": "2016-11-15T00:25:16+00:00",
+        "UpdateDate": "2026-02-12T17:58:57+00:00",
+        "Tags": []
+      }
+    ]
+  }
+]

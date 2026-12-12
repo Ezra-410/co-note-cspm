@@ -1,0 +1,65 @@
+Falco events from namespace 'conote': 6936
+    5970  Conote Baseline - File
+     926  Conote Baseline - Network
+      40  Conote Baseline - Process
+
+== PROCESSES: 2 unique behaviours ==
+  count | container.name | proc.pname | proc.name | proc.cmdline | user.uid
+     20 | healthcheck | containerd-shim | sh | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK' | 65534
+     20 | healthcheck | sh | wget | wget -qO- http://conote-app.conote.svc:8080/health | 65534
+
+== NETWORK: 20 unique behaviours ==
+  count | container.name | proc.name | evt.type | fd.l4proto | fd.cip | fd.sip | fd.sport
+    476 | conote | python | accept4 | tcp | 127.0.0.1 | 127.0.0.1 | 8080
+    176 | conote | python | accept4 | tcp | 10.20.20.70 | 10.20.20.85 | 8080
+    174 | conote | python | accept4 | tcp | 10.20.21.152 | 10.20.21.37 | 8080
+     21 | healthcheck | wget | connect | udp | 10.20.20.12 | 172.20.0.10 | 53
+     21 | healthcheck | wget | connect | udp | 10.20.20.224 | 172.20.0.10 | 53
+      9 | healthcheck | wget | connect | udp | 10.20.20.101 | 172.20.0.10 | 53
+      7 | healthcheck | wget | connect | tcp | 10.20.20.12 | 172.20.236.217 | 8080
+      7 | healthcheck | wget | connect | tcp | 10.20.20.224 | 172.20.236.217 | 8080
+      6 | healthcheck | wget | connect | udp | 10.20.20.93 | 172.20.0.10 | 53
+      5 | conote | python | accept4 | tcp | 10.20.20.12 | 10.20.20.85 | 8080
+      5 | conote | python | accept4 | tcp | 10.20.20.224 | 10.20.20.85 | 8080
+      3 | healthcheck | wget | connect | udp | 10.20.20.69 | 172.20.0.10 | 53
+      3 | healthcheck | wget | connect | tcp | 10.20.20.101 | 172.20.236.217 | 8080
+      3 | conote | python | accept4 | tcp | 10.20.20.101 | 10.20.20.85 | 8080
+      2 | conote | python | accept4 | tcp | 10.20.20.224 | 10.20.21.37 | 8080
+      2 | conote | python | accept4 | tcp | 10.20.20.12 | 10.20.21.37 | 8080
+      2 | conote | python | accept4 | tcp | 10.20.20.93 | 10.20.21.37 | 8080
+      2 | healthcheck | wget | connect | tcp | 10.20.20.93 | 172.20.236.217 | 8080
+      1 | conote | python | accept4 | tcp | 10.20.20.69 | 10.20.21.37 | 8080
+      1 | healthcheck | wget | connect | tcp | 10.20.20.69 | 172.20.236.217 | 8080
+
+== FILES (top 30): 73 unique behaviours ==
+  count | container.name | proc.name | fd.name
+    800 | healthcheck | runc:[1:CHILD] | <UNKNOWN>thread-self/fd
+    800 | healthcheck | runc:[1:CHILD] | <UNKNOWN>thread-self/fd/12
+    380 | healthcheck | runc:[1:CHILD] | /dev
+    260 | healthcheck | runc:[1:CHILD] | <UNKNOWN>thread-self/fd/14
+    240 | healthcheck | runc:[1:CHILD] | <UNKNOWN>thread-self/fd/13
+    220 | healthcheck | runc:[1:CHILD] | <UNKNOWN>thread-self/fd/15
+    180 | healthcheck | runc:[1:CHILD] | /
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/df183454755741044f3b151e88c9a4b01a7b4c0d65abd6163cd45899f420aa74
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/e3186eea531db1491b62ec65baf1d2424dece87a926907bbdccd40221b95fa71
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/eec30ca3e1c1e8f9e7a39e208aa7c0beca95735dc4d6c24cb5f5a9888a3ea2b5
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/8ae5c62f0a7b067be49e8012f1afe3ebdf37b0b72549a28557b129eb53ae936d
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/14a083a9fb1db777fde5df2f1eeb9de623d99e89a777439ac215f0b30acef2c6
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/f09e20c7c6da838731c3514d268bf5f4c45a824f397b22105507439b1bf3a2cf
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/95ebacf48eb62ac020615d1647b556bc3062e191894dd234620a3f7232e1f775
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/eeb8c930ee7b56f2d5d7da7944e2330bda996813ca3bbf55b4dbedd140f4dc83
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/fcf25bf9463e00efeb99bde7d975c254b5be4ba346ce071945e025ca7e54770d
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/3d272ed375e2e250d05739a78052f785503f5ad4d4a50895909e15d60c8d5f83
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/ff349d922e3aeb33bfd3e4f64f7264db32e3effa72e6859fd6619c2d53179f76
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/6dddd4f959c9db786da34ec9c0847614e75b5d47423d69eee1dbfbc71615e5a8
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/dc0a037bb339df9b8929031f17286630db50bcb6c672528f751477d97fe1eebe
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/6aa3221f3698a596c276a0f65eb5da707b3883fb61c2ce35fb826a4e6435a3a8
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/37a9726f451e0db2634a3b16444bf0f07cb9f55d26306d07c5e0a428c97e6051
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/25388f4d68900ab1e0076e3716914464ded681660cd181b4fd4056e8cfd43ff8
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/90ed55dae2e284138ed0a53dd0ab1d93dbafe2a82e4fbbdb9dcac1327c2d3f83
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/ae2cfadf108f1e2620608735976659c191682f22b6bf4e89190bb54bdb390fc3
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/2e1b7f6c0b9aadfd67d93c76decd32dbb97d37b868134726e44ae1befbb8b8f4
+    114 | healthcheck | runc:[1:CHILD] | /run/containerd/io.containerd.runtime.v2.task/k8s.io/29559d1d8e0672990f860503549334fc29b44b937bf89e79a9a0736e6faf52b0
+     60 | healthcheck | runc:[1:CHILD] | /etc
+     40 | healthcheck | runc:[1:CHILD] | <UNKNOWN>thread-self/fd/8
+     40 | healthcheck | runc:[1:CHILD] | /dev/null

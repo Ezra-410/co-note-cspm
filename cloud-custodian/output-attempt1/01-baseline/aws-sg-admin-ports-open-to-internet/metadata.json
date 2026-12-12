@@ -1,0 +1,84 @@
+{
+  "policy": {
+    "name": "aws-sg-admin-ports-open-to-internet",
+    "resource": "aws.security-group",
+    "description": "SSH/RDP/DB/Docker ports reachable from 0.0.0.0/0. NIST SC-7.",
+    "filters": [
+      {
+        "type": "ingress",
+        "IpProtocol": "tcp",
+        "Ports": [
+          22,
+          3389,
+          3306,
+          5432,
+          2375,
+          2376
+        ],
+        "Cidr": {
+          "value": "0.0.0.0/0",
+          "key": "CidrIp"
+        }
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "561713ac-7d4d-4a06-8e5d-5c2b3c86ca24",
+    "start": 1795074975.6008599,
+    "end_time": 1795074975.6112058,
+    "duration": 0.010345935821533203
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:15.610974",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:15.610983",
+      "Value": 0.009510993957519531,
+      "Unit": "Seconds"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+2026-11-19 08:56:22,022 - custodian.policy - INFO - policy:aws-default-sg-has-rules resource:aws.security-group region:eu-west-1 count:1 time:0.00

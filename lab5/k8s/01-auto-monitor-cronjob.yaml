@@ -1,0 +1,23 @@
+# Co-note auto-monitor: health check every minute.
+# Normal behaviour that starts a shell (sh -c) - the expected Falco
+# false positive to tune in Milestone 2.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: auto-monitor
+  namespace: default
+spec:
+  schedule: "*/1 * * * *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels: { app: auto-monitor }
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: healthcheck
+            image: busybox:1.36
+            command: ["sh", "-c", "wget -qO- http://conote-app.default.svc:8080/health && echo ' health OK'"]

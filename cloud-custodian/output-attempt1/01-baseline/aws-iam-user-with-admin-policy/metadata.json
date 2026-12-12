@@ -1,0 +1,76 @@
+{
+  "policy": {
+    "name": "aws-iam-user-with-admin-policy",
+    "resource": "aws.iam-user",
+    "description": "Users with AdministratorAccess attached directly (review list). NIST AC-6.",
+    "filters": [
+      {
+        "type": "policy",
+        "key": "PolicyName",
+        "value": "AdministratorAccess"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "920647d0-26dd-4ce0-bae0-af156198d4f9",
+    "start": 1795074955.840935,
+    "end_time": 1795074961.1891441,
+    "duration": 5.3482091426849365
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "iam.ListAttachedUserPolicies": 2,
+    "iam.GetPolicy": 5
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:01.187709",
+      "Value": 1,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:01.187742",
+      "Value": 5.345044374465942,
+      "Unit": "Seconds"
+    }
+  ]
+}

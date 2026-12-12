@@ -1,0 +1,43 @@
+# =====================================================================
+# Admission control (built-in ValidatingAdmissionPolicy, CEL).
+# Rejects Deployments that repeat the Practical Challenge 1 mistakes,
+# in every namespace labelled conote.io/guardrails=enforced.
+# =====================================================================
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: conote-workload-guardrails
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["apps"]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["deployments"]
+  validations:
+  - expression: "!has(object.spec.template.spec.hostNetwork) || object.spec.template.spec.hostNetwork == false"
+    message: "hostNetwork is not allowed (Co-note policy CN-1)"
+  - expression: "!has(object.spec.template.spec.volumes) || object.spec.template.spec.volumes.all(v, !has(v.hostPath))"
+    message: "hostPath volumes are not allowed (CN-2)"
+  - expression: "object.spec.template.spec.containers.all(c, !has(c.securityContext) || !has(c.securityContext.privileged) || c.securityContext.privileged == false)"
+    message: "privileged containers are not allowed (CN-3)"
+  - expression: "object.spec.template.spec.containers.all(c, !has(c.securityContext) || !has(c.securityContext.runAsUser) || c.securityContext.runAsUser != 0)"
+    message: "running as root (runAsUser 0) is not allowed (CN-4)"
+  - expression: "object.spec.template.spec.containers.all(c, !c.image.endsWith(':latest'))"
+    message: "images must use a fixed version tag or digest, never :latest (CN-5)"
+  - expression: "object.spec.template.spec.containers.all(c, !has(c.env) || c.env.all(e, !e.name.matches('(?i)password|secret|token') || !has(e.value)))"
+    message: "secrets must come from a Secret (valueFrom), not a plain-text value (CN-6)"
+  - expression: "has(object.spec.template.spec.serviceAccountName) && object.spec.template.spec.serviceAccountName != 'default'"
+    message: "a dedicated service account is required, not 'default' (CN-7)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: conote-workload-guardrails
+spec:
+  policyName: conote-workload-guardrails
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels: { conote.io/guardrails: enforced }

@@ -242,8 +242,9 @@ resource "aws_wafv2_web_acl_association" "alb" {
 }
 
 resource "aws_cloudwatch_log_group" "waf_logs" {
+  kms_key_id        = aws_kms_key.monitoring.arn
   name              = "aws-waf-logs-conote"
-  retention_in_days = 7
+  retention_in_days = 365
 }
 
 resource "aws_wafv2_web_acl_logging_configuration" "conote" {

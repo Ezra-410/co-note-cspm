@@ -1,0 +1,77 @@
+
+================ [A] KSPM - workload manifest scan (Trivy) ================
+  23 │   name: conote-app
+  24 └   namespace: default                        # (!) default namespace, no PSA labels
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0111 (MEDIUM): ClusterRoleBinding 'conote-default-cluster-admin' should not bind to roles ["cluster-admin", "admin", "edit"]
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Either cluster-admin or those granted powerful permissions.
+
+See https://avd.aquasec.com/misconfig/ksv-0111
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:9-10
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌ metadata:
+  10 └   name: conote-default-cluster-admin        # (!) default SA bound to cluster-admin
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment conote-app in default namespace is using the default security context, which allows root privileges
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:32-50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  32 ┌     spec:
+  33 │       serviceAccountName: default           # (!) bound to cluster-admin
+  34 │       hostNetwork: true                     # (!) shares the node's network
+  35 │       containers:
+  36 │       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 └           runAsUser: 0                      # (!) root
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0121 (HIGH): deployment conote-app in default namespace shouldn't have volumes set to {"/"}
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+HostPath present many security risks and as a security practice it is better to avoid critical host paths mounts.
+
+See https://avd.aquasec.com/misconfig/ksv-0121
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:25-50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  25 ┌ spec:
+  26 │   replicas: 2
+  27 │   selector:
+  28 │     matchLabels: { app: conote-app }
+  29 │   template:
+  30 │     metadata:
+  31 │       labels: { app: conote-app }
+  32 │     spec:
+  33 └       serviceAccountName: default           # (!) bound to cluster-admin
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+TRIVY MANIFEST FAILS: {'MEDIUM': 6, 'LOW': 12, 'HIGH': 5} TOTAL: 23
+
+================ [B] KSPM - container image scan (Trivy) ================
+093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest (debian 13.7)
+Total: 10 (HIGH: 10, CRITICAL: 0)
+
+================ [C] KSPM - kube-bench on every node ================
+error: You must be logged in to the server (Unauthorized)
+error: You must be logged in to the server (Unauthorized)
+error: You must be logged in to the server (Unauthorized)
+error: You must be logged in to the server (Unauthorized)
+
+================ [D] KSPM - live cluster scan (Prowler Kubernetes) ================
+
+================ [E] CSPM - AWS account (Prowler, CIS) - takes ~13 min ================

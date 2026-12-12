@@ -1,0 +1,1 @@
+2026-11-19 08:56:22,018 - custodian.policy - INFO - policy:aws-ec2-public-ip-not-tagged-public resource:aws.ec2 region:eu-west-1 count:0 time:0.00

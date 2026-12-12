@@ -1,0 +1,73 @@
+{
+  "policy": {
+    "name": "aws-resources-missing-owner-tag",
+    "resource": "aws.ec2",
+    "description": "Governance - every resource needs an Owner tag. NIST CM-8.",
+    "filters": [
+      {
+        "tag:Owner": "absent"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "2001907d-ad9a-48b7-a35e-c15228eb472d",
+    "start": 1795074972.1489005,
+    "end_time": 1795074975.5996068,
+    "duration": 3.4507062435150146
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "ec2.DescribeInstances": 1
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:15.599439",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:15.599448",
+      "Value": 3.4499104022979736,
+      "Unit": "Seconds"
+    }
+  ]
+}

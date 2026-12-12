@@ -57,8 +57,11 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "all" {
   bucket   = each.value.id
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      # SSE-KMS everywhere except the access-log bucket: S3 server access
+      # logging can only deliver to SSE-S3 buckets (exception in exceptions.csv)
+      sse_algorithm = strcontains(each.value.id, "access-logs") ? "AES256" : "aws:kms"
     }
+    bucket_key_enabled = !strcontains(each.value.id, "access-logs")
   }
 }
 

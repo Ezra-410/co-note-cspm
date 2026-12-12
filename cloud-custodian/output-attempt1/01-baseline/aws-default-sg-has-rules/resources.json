@@ -1,0 +1,42 @@
+[
+  {
+    "GroupId": "sg-0fede33b8a1f754fe",
+    "IpPermissionsEgress": [
+      {
+        "IpProtocol": "-1",
+        "UserIdGroupPairs": [],
+        "IpRanges": [
+          {
+            "CidrIp": "0.0.0.0/0"
+          }
+        ],
+        "Ipv6Ranges": [],
+        "PrefixListIds": []
+      }
+    ],
+    "VpcId": "vpc-054ddc2a0ef918f06",
+    "SecurityGroupArn": "arn:aws:ec2:eu-west-1:093397426920:security-group/sg-0fede33b8a1f754fe",
+    "OwnerId": "093397426920",
+    "GroupName": "default",
+    "Description": "default VPC security group",
+    "IpPermissions": [
+      {
+        "IpProtocol": "-1",
+        "UserIdGroupPairs": [
+          {
+            "UserId": "093397426920",
+            "GroupId": "sg-0fede33b8a1f754fe"
+          }
+        ],
+        "IpRanges": [],
+        "Ipv6Ranges": [],
+        "PrefixListIds": []
+      }
+    ],
+    "c7n:MatchedFilters": [
+      "GroupName",
+      "length(IpPermissions)",
+      "length(IpPermissionsEgress)"
+    ]
+  }
+]

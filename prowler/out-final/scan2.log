@@ -1,0 +1,36 @@
+[1;92m                         _
+ _ __  _ __ _____      _| | ___ _ __
+| '_ \| '__/ _ \ \ /\ / / |/ _ \ '__|
+| |_) | | | (_) \ V  V /| |  __/ |
+| .__/|_|  \___/ \_/\_/ |_|\___|_| CLI - v5.50.0
+|_|
+
+[33mDate: 2026-12-05 15:28:26[0m
+
+
+[1;92m│[0m [1mThis scan is a snapshot 📸. Prowler Cloud gives you the full picture.[0m
+[1;92m│[0m Import this scan's OCSF report or scan continuously, with managed workflows.
+[1;92m│[0m
+[1;92m│[0m [32m✓[0m [1mExploitable Issues[0m - findings chained into attack paths, with the fix.
+[1;92m│[0m [32m✓[0m [1mFindings Triage[0m - history, trends, false positives and accepted risk.
+[1;92m│[0m [32m✓[0m [1mLighthouse AI + MCP[0m - ask, prioritize and remediate from your AI tools.
+[1;92m│[0m [32m✓[0m [1mLive Compliance[0m - 50+ frameworks across providers and accounts.
+[1;92m│[0m [32m✓[0m [1mAlerts & Integrations[0m - Jira, Slack, Security Hub, S3, SSO and RBAC.
+[1;92m│[0m [32m✓[0m [1mScheduled Scans[0m - connect your whole AWS Organization in minutes.
+[1;92m│[0m
+[1;92m│[0m [1;92mStart free at 👉 ]8;;https://cloud.prowler.com/sign-up?utm_source=prowler-cli\cloud.prowler.com]8;;\[0m
+[1;92m│[0m Nothing is uploaded automatically.
+
+[1m-> [1mUsing the AWS credentials below:[0m[0m
+[1m[0m  · AWS-CLI Profile: [33mdefault[0m[1m[0m
+[1m[0m  · AWS Regions: [33mall except me-central-1, me-south-1[0m[1m[0m
+[1m[0m  · AWS Account: [33m093397426920[0m[1m[0m
+[1m[0m  · User Id: [33mAROARLPXLULUH6ZOCNQNG:cis-apply[0m[1m[0m
+[1m[0m  · Caller Identity ARN: [33marn:aws:sts::093397426920:assumed-role/conote-admin/cis-apply[0m[1m[0m
+
+[1m-> [1mUsing the following configuration:[0m[0m
+[1m[0m  · Config File: [33m/home/johndoe/co-note-cspm/prowler-env/lib/python3.12/site-packages/prowler/config/config.yaml[0m[1m[0m
+[1m[0m  · Mutelist File: [33mprowler/mutelist.yaml[0m[1m[0m
+[1m[0m  · Scanning unused services and resources: [33mFalse[0m[1m[0m
+
+[1mExecuting 671 checks, please wait...[0m

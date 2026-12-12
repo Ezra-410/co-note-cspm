@@ -1,0 +1,27 @@
+customRules:
+  conote-baseline.yaml: |-
+    # TEMPORARY observer rules (Lab 5 M2 Step 2) - record normal Co-note behaviour
+    - rule: Conote Baseline - Process
+      desc: Record every process started in the conote namespace
+      condition: spawned_process and container and k8s.ns.name = conote
+      output: "BASELINE proc container.name=%container.name proc.pname=%proc.pname proc.name=%proc.name proc.cmdline=%proc.cmdline user.uid=%user.uid k8s.ns.name=%k8s.ns.name k8s.pod.name=%k8s.pod.name"
+      priority: INFORMATIONAL
+      tags: [baseline, conote]
+
+    - rule: Conote Baseline - File
+      desc: Record every file opened in the conote namespace
+      condition: >
+        (open_read or open_write) and container and k8s.ns.name = conote
+        and not fd.name startswith /proc/ and not fd.name startswith /sys/
+      output: "BASELINE file container.name=%container.name proc.name=%proc.name fd.name=%fd.name evt.type=%evt.type k8s.ns.name=%k8s.ns.name k8s.pod.name=%k8s.pod.name"
+      priority: INFORMATIONAL
+      tags: [baseline, conote]
+
+    - rule: Conote Baseline - Network
+      desc: Record every network connection made or accepted in the conote namespace
+      condition: >
+        evt.type in (connect, accept, accept4) and evt.dir = <
+        and fd.l4proto in (tcp, udp) and container and k8s.ns.name = conote
+      output: "BASELINE net container.name=%container.name proc.name=%proc.name evt.type=%evt.type fd.l4proto=%fd.l4proto fd.cip=%fd.cip fd.sip=%fd.sip fd.sport=%fd.sport k8s.ns.name=%k8s.ns.name k8s.pod.name=%k8s.pod.name"
+      priority: INFORMATIONAL
+      tags: [baseline, conote]

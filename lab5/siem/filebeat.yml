@@ -1,0 +1,85 @@
+# Co-note SIEM collector - Lab 5 Milestone 3
+# Reads 5 CloudWatch log groups with the read-only IAM user conote-siem-reader.
+# All parsing/normalisation happens in the Elasticsearch pipeline "conote-ingest".
+
+filebeat.inputs:
+  # CloudTrail delivers to CloudWatch with a few minutes delay
+  - type: aws-cloudwatch
+    id: conote-cloudtrail
+    log_group_name: /conote/cloudtrail
+    region_name: eu-west-1
+    access_key_id: ${SIEM_AWS_ACCESS_KEY_ID}
+    secret_access_key: ${SIEM_AWS_SECRET_ACCESS_KEY}
+    start_position: end
+    scan_frequency: 30s
+    latency: 5m
+    fields: {src: cloudtrail}
+    processors:
+      - add_fields: {target: event, fields: {dataset: conote.cloudtrail}}
+
+  # EKS audit log (only the audit streams)
+  - type: aws-cloudwatch
+    id: conote-k8saudit
+    log_group_name: /aws/eks/conote-eks/cluster
+    log_stream_prefix: kube-apiserver-audit
+    region_name: eu-west-1
+    access_key_id: ${SIEM_AWS_ACCESS_KEY_ID}
+    secret_access_key: ${SIEM_AWS_SECRET_ACCESS_KEY}
+    start_position: end
+    scan_frequency: 30s
+    latency: 2m
+    fields: {src: k8saudit}
+    processors:
+      - add_fields: {target: event, fields: {dataset: conote.k8saudit}}
+
+  # Falco alerts written by Falcosidekick
+  - type: aws-cloudwatch
+    id: conote-falco
+    log_group_name: /conote/falco
+    region_name: eu-west-1
+    access_key_id: ${SIEM_AWS_ACCESS_KEY_ID}
+    secret_access_key: ${SIEM_AWS_SECRET_ACCESS_KEY}
+    start_position: end
+    scan_frequency: 30s
+    latency: 30s
+    fields: {src: falco}
+    processors:
+      - add_fields: {target: event, fields: {dataset: conote.falco}}
+
+  # flow logs are aggregated before delivery
+  - type: aws-cloudwatch
+    id: conote-vpcflow
+    log_group_name: /conote/vpc-flow-logs
+    region_name: eu-west-1
+    access_key_id: ${SIEM_AWS_ACCESS_KEY_ID}
+    secret_access_key: ${SIEM_AWS_SECRET_ACCESS_KEY}
+    start_position: end
+    scan_frequency: 30s
+    latency: 10m
+    fields: {src: vpcflow}
+    processors:
+      - add_fields: {target: event, fields: {dataset: conote.vpcflow}}
+
+  # WAF (empty while the WAF is destroyed)
+  - type: aws-cloudwatch
+    id: conote-waf
+    log_group_name: aws-waf-logs-conote
+    region_name: eu-west-1
+    access_key_id: ${SIEM_AWS_ACCESS_KEY_ID}
+    secret_access_key: ${SIEM_AWS_SECRET_ACCESS_KEY}
+    start_position: end
+    scan_frequency: 30s
+    latency: 5m
+    fields: {src: waf}
+    processors:
+      - add_fields: {target: event, fields: {dataset: conote.waf}}
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  username: filebeat_conote
+  password: ${FILEBEAT_PASSWORD}
+  index: "conote-%{[fields.src]}"
+
+setup.template.enabled: false   # template + pipeline are created by es-setup.sh
+setup.ilm.enabled: false
+logging.level: info

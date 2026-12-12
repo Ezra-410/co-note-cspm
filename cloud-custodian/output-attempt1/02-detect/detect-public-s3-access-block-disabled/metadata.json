@@ -1,0 +1,70 @@
+{
+  "policy": {
+    "name": "detect-public-s3-access-block-disabled",
+    "resource": "aws.s3",
+    "description": "Identify S3 buckets without all four public access blocking controls enabled. NIST SP 800-53 AC-3 / AC-21 - CIS AWS 2.1.4\n",
+    "filters": [
+      {
+        "type": "check-public-block"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "3dcecc80-87cb-4cc6-bc60-a6e8dd49d8bb",
+    "start": 1795075302.6970978,
+    "end_time": 1795075310.837058,
+    "duration": 8.139960289001465
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/02-detect",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "s3.GetPublicAccessBlock": 4
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T09:01:50.836750",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T09:01:50.836762",
+      "Value": 8.138840913772583,
+      "Unit": "Seconds"
+    }
+  ]
+}

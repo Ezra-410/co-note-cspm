@@ -1,0 +1,607 @@
+AUTH_METHOD;TIMESTAMP;ACCOUNT_UID;ACCOUNT_NAME;ACCOUNT_EMAIL;ACCOUNT_ORGANIZATION_UID;ACCOUNT_ORGANIZATION_NAME;ACCOUNT_TAGS;FINDING_UID;PROVIDER;CHECK_ID;CHECK_TITLE;CHECK_TYPE;STATUS;STATUS_EXTENDED;MUTED;SERVICE_NAME;SUBSERVICE_NAME;SEVERITY;RESOURCE_TYPE;RESOURCE_UID;RESOURCE_NAME;RESOURCE_DETAILS;RESOURCE_TAGS;PARTITION;REGION;DESCRIPTION;RISK;RELATED_URL;REMEDIATION_RECOMMENDATION_TEXT;REMEDIATION_RECOMMENDATION_URL;REMEDIATION_CODE_NATIVEIAC;REMEDIATION_CODE_TERRAFORM;REMEDIATION_CODE_CLI;REMEDIATION_CODE_OTHER;COMPLIANCE;CATEGORIES;DEPENDS_ON;RELATED_TO;NOTES;PROWLER_VERSION;ADDITIONAL_URLS;ACCOUNT_OU_UID;ACCOUNT_OU_NAME
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_data_protection_policy_configured-093397426920-eu-west-1-/aws/eks/conote-eks/cluster;aws;cloudwatch_log_group_data_protection_policy_configured;CloudWatch Log Groups have a data protection policy configured;Software and Configuration Checks/AWS Security Best Practices | Effects/Data Exposure | Sensitive Data Identifications/PII;PASS;Log Group /aws/eks/conote-eks/cluster has a data protection policy configured to audit or de-identify sensitive data identifiers.;False;cloudwatch;logs;high;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:/aws/eks/conote-eks/cluster:*;/aws/eks/conote-eks/cluster;;;aws;eu-west-1;**CloudWatch log groups** are checked to ensure a **data protection policy** is configured to audit and mask sensitive data identifiers such as PII and credentials.;CloudWatch Logs encrypts log data at rest by default. Without a data protection policy, sensitive data such as PII or credentials remains unmasked. Anyone with logs:GetLogEvents or logs:FilterLogEvents can view unmasked sensitive values, widening exposure and leading to compliance violations under GDPR, HIPAA, and PCI DSS.;;Attach a data protection policy to CloudWatch Log Groups that may contain sensitive data. Choose managed data identifiers matching the data types your applications can log, or create an account-level policy to cover all log groups.;https://hub.prowler.com/check/cloudwatch_log_group_data_protection_policy_configured;"```yaml
+# CloudFormation: Configure a Data Protection Policy on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: <example_resource_name>
+      DataProtectionPolicy:
+        Name: data-protection-policy
+        Version: ""2021-06-01""
+        Statement:
+          - Sid: audit
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Audit:
+                FindingsDestination: {}
+          - Sid: redact
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Deidentify:
+                MaskConfig: {}
+```";"```hcl
+# Configure a CloudWatch Log Data Protection Policy
+resource ""aws_cloudwatch_log_data_protection_policy"" ""<example_resource_name>"" {
+  log_group_name = ""<example_resource_name>""
+
+  policy_document = jsonencode({
+    Name    = ""data-protection-policy""
+    Version = ""2021-06-01""
+    Statement = [
+      {
+        Sid            = ""audit""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Audit = {
+            FindingsDestination = {}
+          }
+        }
+      },
+      {
+        Sid            = ""redact""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Deidentify = {
+            MaskConfig = {}
+          }
+        }
+      }
+    ]
+  })
+}
+```";"aws logs put-data-protection-policy --log-group-identifier <LOG_GROUP_NAME> --policy-document '{""Name"":""data-protection-policy"",""Version"":""2021-06-01"",""Statement"":[{""Sid"":""audit"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Audit"":{""FindingsDestination"":{}}}},{""Sid"":""redact"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Deidentify"":{""MaskConfig"":{}}}}]}'";"1. In the AWS Console, open CloudWatch > Logs > Log groups
+2. Select the log group
+3. Choose Actions > Create data protection policy
+4. Under Managed data identifiers, select the data types to protect (e.g. EmailAddress, CreditCardNumber)
+5. (Optional) Choose a destination for the audit findings report
+6. Choose Activate data protection";;logging;;;"This check evaluates all CloudWatch Log Groups in scope. Log groups that inherit the account-level policy pass. For log groups whose own policy is activated, the policy document is retrieved via GetDataProtectionPolicy to confirm that it audits or de-identifies at least one data identifier; every other log group fails without that call.";5.50.0;https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-start.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_data_protection_policy_configured-093397426920-eu-west-1-/conote/cloudtrail;aws;cloudwatch_log_group_data_protection_policy_configured;CloudWatch Log Groups have a data protection policy configured;Software and Configuration Checks/AWS Security Best Practices | Effects/Data Exposure | Sensitive Data Identifications/PII;PASS;Log Group /conote/cloudtrail has a data protection policy configured to audit or de-identify sensitive data identifiers.;False;cloudwatch;logs;high;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:/conote/cloudtrail:*;/conote/cloudtrail;;;aws;eu-west-1;**CloudWatch log groups** are checked to ensure a **data protection policy** is configured to audit and mask sensitive data identifiers such as PII and credentials.;CloudWatch Logs encrypts log data at rest by default. Without a data protection policy, sensitive data such as PII or credentials remains unmasked. Anyone with logs:GetLogEvents or logs:FilterLogEvents can view unmasked sensitive values, widening exposure and leading to compliance violations under GDPR, HIPAA, and PCI DSS.;;Attach a data protection policy to CloudWatch Log Groups that may contain sensitive data. Choose managed data identifiers matching the data types your applications can log, or create an account-level policy to cover all log groups.;https://hub.prowler.com/check/cloudwatch_log_group_data_protection_policy_configured;"```yaml
+# CloudFormation: Configure a Data Protection Policy on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: <example_resource_name>
+      DataProtectionPolicy:
+        Name: data-protection-policy
+        Version: ""2021-06-01""
+        Statement:
+          - Sid: audit
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Audit:
+                FindingsDestination: {}
+          - Sid: redact
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Deidentify:
+                MaskConfig: {}
+```";"```hcl
+# Configure a CloudWatch Log Data Protection Policy
+resource ""aws_cloudwatch_log_data_protection_policy"" ""<example_resource_name>"" {
+  log_group_name = ""<example_resource_name>""
+
+  policy_document = jsonencode({
+    Name    = ""data-protection-policy""
+    Version = ""2021-06-01""
+    Statement = [
+      {
+        Sid            = ""audit""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Audit = {
+            FindingsDestination = {}
+          }
+        }
+      },
+      {
+        Sid            = ""redact""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Deidentify = {
+            MaskConfig = {}
+          }
+        }
+      }
+    ]
+  })
+}
+```";"aws logs put-data-protection-policy --log-group-identifier <LOG_GROUP_NAME> --policy-document '{""Name"":""data-protection-policy"",""Version"":""2021-06-01"",""Statement"":[{""Sid"":""audit"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Audit"":{""FindingsDestination"":{}}}},{""Sid"":""redact"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Deidentify"":{""MaskConfig"":{}}}}]}'";"1. In the AWS Console, open CloudWatch > Logs > Log groups
+2. Select the log group
+3. Choose Actions > Create data protection policy
+4. Under Managed data identifiers, select the data types to protect (e.g. EmailAddress, CreditCardNumber)
+5. (Optional) Choose a destination for the audit findings report
+6. Choose Activate data protection";;logging;;;"This check evaluates all CloudWatch Log Groups in scope. Log groups that inherit the account-level policy pass. For log groups whose own policy is activated, the policy document is retrieved via GetDataProtectionPolicy to confirm that it audits or de-identifies at least one data identifier; every other log group fails without that call.";5.50.0;https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-start.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_data_protection_policy_configured-093397426920-eu-west-1-aws-waf-logs-conote;aws;cloudwatch_log_group_data_protection_policy_configured;CloudWatch Log Groups have a data protection policy configured;Software and Configuration Checks/AWS Security Best Practices | Effects/Data Exposure | Sensitive Data Identifications/PII;PASS;Log Group aws-waf-logs-conote has a data protection policy configured to audit or de-identify sensitive data identifiers.;False;cloudwatch;logs;high;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:aws-waf-logs-conote:*;aws-waf-logs-conote;;;aws;eu-west-1;**CloudWatch log groups** are checked to ensure a **data protection policy** is configured to audit and mask sensitive data identifiers such as PII and credentials.;CloudWatch Logs encrypts log data at rest by default. Without a data protection policy, sensitive data such as PII or credentials remains unmasked. Anyone with logs:GetLogEvents or logs:FilterLogEvents can view unmasked sensitive values, widening exposure and leading to compliance violations under GDPR, HIPAA, and PCI DSS.;;Attach a data protection policy to CloudWatch Log Groups that may contain sensitive data. Choose managed data identifiers matching the data types your applications can log, or create an account-level policy to cover all log groups.;https://hub.prowler.com/check/cloudwatch_log_group_data_protection_policy_configured;"```yaml
+# CloudFormation: Configure a Data Protection Policy on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: <example_resource_name>
+      DataProtectionPolicy:
+        Name: data-protection-policy
+        Version: ""2021-06-01""
+        Statement:
+          - Sid: audit
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Audit:
+                FindingsDestination: {}
+          - Sid: redact
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Deidentify:
+                MaskConfig: {}
+```";"```hcl
+# Configure a CloudWatch Log Data Protection Policy
+resource ""aws_cloudwatch_log_data_protection_policy"" ""<example_resource_name>"" {
+  log_group_name = ""<example_resource_name>""
+
+  policy_document = jsonencode({
+    Name    = ""data-protection-policy""
+    Version = ""2021-06-01""
+    Statement = [
+      {
+        Sid            = ""audit""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Audit = {
+            FindingsDestination = {}
+          }
+        }
+      },
+      {
+        Sid            = ""redact""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Deidentify = {
+            MaskConfig = {}
+          }
+        }
+      }
+    ]
+  })
+}
+```";"aws logs put-data-protection-policy --log-group-identifier <LOG_GROUP_NAME> --policy-document '{""Name"":""data-protection-policy"",""Version"":""2021-06-01"",""Statement"":[{""Sid"":""audit"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Audit"":{""FindingsDestination"":{}}}},{""Sid"":""redact"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Deidentify"":{""MaskConfig"":{}}}}]}'";"1. In the AWS Console, open CloudWatch > Logs > Log groups
+2. Select the log group
+3. Choose Actions > Create data protection policy
+4. Under Managed data identifiers, select the data types to protect (e.g. EmailAddress, CreditCardNumber)
+5. (Optional) Choose a destination for the audit findings report
+6. Choose Activate data protection";;logging;;;"This check evaluates all CloudWatch Log Groups in scope. Log groups that inherit the account-level policy pass. For log groups whose own policy is activated, the policy document is retrieved via GetDataProtectionPolicy to confirm that it audits or de-identifies at least one data identifier; every other log group fails without that call.";5.50.0;https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-start.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_data_protection_policy_configured-093397426920-eu-west-1-/conote/vpc-flow-logs;aws;cloudwatch_log_group_data_protection_policy_configured;CloudWatch Log Groups have a data protection policy configured;Software and Configuration Checks/AWS Security Best Practices | Effects/Data Exposure | Sensitive Data Identifications/PII;PASS;Log Group /conote/vpc-flow-logs has a data protection policy configured to audit or de-identify sensitive data identifiers.;False;cloudwatch;logs;high;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:/conote/vpc-flow-logs:*;/conote/vpc-flow-logs;;;aws;eu-west-1;**CloudWatch log groups** are checked to ensure a **data protection policy** is configured to audit and mask sensitive data identifiers such as PII and credentials.;CloudWatch Logs encrypts log data at rest by default. Without a data protection policy, sensitive data such as PII or credentials remains unmasked. Anyone with logs:GetLogEvents or logs:FilterLogEvents can view unmasked sensitive values, widening exposure and leading to compliance violations under GDPR, HIPAA, and PCI DSS.;;Attach a data protection policy to CloudWatch Log Groups that may contain sensitive data. Choose managed data identifiers matching the data types your applications can log, or create an account-level policy to cover all log groups.;https://hub.prowler.com/check/cloudwatch_log_group_data_protection_policy_configured;"```yaml
+# CloudFormation: Configure a Data Protection Policy on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: <example_resource_name>
+      DataProtectionPolicy:
+        Name: data-protection-policy
+        Version: ""2021-06-01""
+        Statement:
+          - Sid: audit
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Audit:
+                FindingsDestination: {}
+          - Sid: redact
+            DataIdentifier:
+              - arn:aws:dataprotection::aws:data-identifier/EmailAddress
+            Operation:
+              Deidentify:
+                MaskConfig: {}
+```";"```hcl
+# Configure a CloudWatch Log Data Protection Policy
+resource ""aws_cloudwatch_log_data_protection_policy"" ""<example_resource_name>"" {
+  log_group_name = ""<example_resource_name>""
+
+  policy_document = jsonencode({
+    Name    = ""data-protection-policy""
+    Version = ""2021-06-01""
+    Statement = [
+      {
+        Sid            = ""audit""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Audit = {
+            FindingsDestination = {}
+          }
+        }
+      },
+      {
+        Sid            = ""redact""
+        DataIdentifier = [""arn:aws:dataprotection::aws:data-identifier/EmailAddress""]
+        Operation = {
+          Deidentify = {
+            MaskConfig = {}
+          }
+        }
+      }
+    ]
+  })
+}
+```";"aws logs put-data-protection-policy --log-group-identifier <LOG_GROUP_NAME> --policy-document '{""Name"":""data-protection-policy"",""Version"":""2021-06-01"",""Statement"":[{""Sid"":""audit"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Audit"":{""FindingsDestination"":{}}}},{""Sid"":""redact"",""DataIdentifier"":[""arn:aws:dataprotection::aws:data-identifier/EmailAddress""],""Operation"":{""Deidentify"":{""MaskConfig"":{}}}}]}'";"1. In the AWS Console, open CloudWatch > Logs > Log groups
+2. Select the log group
+3. Choose Actions > Create data protection policy
+4. Under Managed data identifiers, select the data types to protect (e.g. EmailAddress, CreditCardNumber)
+5. (Optional) Choose a destination for the audit findings report
+6. Choose Activate data protection";;logging;;;"This check evaluates all CloudWatch Log Groups in scope. Log groups that inherit the account-level policy pass. For log groups whose own policy is activated, the policy document is retrieved via GetDataProtectionPolicy to confirm that it audits or de-identifies at least one data identifier; every other log group fails without that call.";5.50.0;https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-start.html | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_kms_encryption_enabled-093397426920-eu-west-1-/aws/eks/conote-eks/cluster;aws;cloudwatch_log_group_kms_encryption_enabled;CloudWatch log group is encrypted with an AWS KMS key;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Effects/Data Exposure;PASS;Log Group /aws/eks/conote-eks/cluster does have AWS KMS key arn:aws:kms:eu-west-1:093397426920:key/48351b0d-df2b-412a-a9de-8df19bc88c0b associated.;False;cloudwatch;;medium;Other;arn:aws:logs:eu-west-1:093397426920:log-group:/aws/eks/conote-eks/cluster:*;/aws/eks/conote-eks/cluster;;;aws;eu-west-1;**CloudWatch log groups** are assessed for **at-rest encryption** by checking if an **AWS KMS key** is associated with the log group via `kmsKeyId`.;"Without a **customer-managed KMS key**, logs rely on service-managed encryption, limiting control and auditability.
+- Confidentiality: weaker key-policy barriers against unauthorized reads
+- Integrity/availability: no custom rotation or rapid revoke, hindering incident response and compliance";;"Associate each log group with a **customer-managed KMS key** via `kmsKeyId`.
+- Enforce **least privilege** in key and IAM policies, granting `kms:Decrypt` only to required principals
+- Enable rotation and monitor key usage
+- Separate keys by app/tenant to support **defense in depth** and rapid revocation";https://hub.prowler.com/check/cloudwatch_log_group_kms_encryption_enabled;"```yaml
+# CloudFormation: Encrypt a CloudWatch Log Group with KMS
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      KmsKeyId: arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>  # Critical: associates a CMK to encrypt the log group
+```";"```hcl
+# Encrypt a CloudWatch Log Group with KMS
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name       = ""<example_resource_name>""
+  kms_key_id = ""arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>"" # Critical: associates a CMK to encrypt the log group
+}
+```";aws logs associate-kms-key --log-group-name <LOG_GROUP_NAME> --kms-key-id arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Click Create log group and enter a name
+3. Under Encryption, select KMS key and provide the key ARN
+4. Click Create log group
+5. For existing log groups, the console cannot attach a KMS key; use the CLI command provided";GxP-EU-Annex-11: 7.1-data-storage-damage-protection | GxP-21-CFR-Part-11: 11.30 | ISO27001-2022: A.8.11, A.8.15, A.8.16, A.8.24 | NIST-CSF-2.0: ds_1, ds_5 | CCC-v2025.10: CCC.Core.CN02.AR01 | SOC2: cc_7_3, pi_1_4 | PCI-4.0: 10.3.2.3, 10.3.3.5, 10.3.4.4, 3.5.1.4, 8.3.2.8, A1.2.1.9 | C5-2025: OIS-04.01AC, OIS-08.02B, AM-01.01AC, OPS-11.02AC, OPS-13.03B, OPS-14.03B, OPS-26.05B, OPS-26.01AS, OPS-31.01B, IAM-07.03B, CRY-01.02AC, CRY-05.02B, CRY-05.01AC, PSS-04.01B, PSS-04.04B, PSS-12.02B | NIST-CSF-1.1: ds_1 | RBI-Cyber-Security-Framework: annex_i_1_3 | FedRAMP-Low-Revision-4: au-9 | KISA-ISMS-P-2023-korean: 2.7.2, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: au_9_3, cp_9_d, sc_8_3, sc_8_4, sc_13_a, sc_28_1, si_19_4 | NIST-800-171-Revision-2: 3_3_8, 3_13_11, 3_13_16 | AWS-AI-Security-Framework-1.0: AISF-INFRA-05 | MITRE-ATTACK: T1040 | CISA: your-systems-3, your-data-2 | PCI-3.2.1: 3.4, 3.4.1, 3.4.1.a, 3.4.1.c, 3.4.a, 3.4.b, 3.4.d, 8.2, 8.2.1, 8.2.1.a | FedRamp-Moderate-Revision-4: au-9, sc-28 | GDPR: article_32 | AWS-Well-Architected-Framework-Security-Pillar: SEC08-BP02 | KISA-ISMS-P-2023: 2.7.2, 2.10.1, 2.10.2 | SecNumCloud-3.2: 10.1, 12.7 | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_ii_a, 164_312_a_2_iv, 164_312_e_2_ii | NIST-800-53-Revision-4: au_9, sc_28;encryption;;;;5.50.0;https://docs.aws.amazon.com/cli/latest/reference/logs/associate-kms-key.html | https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group | https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/logs/client/associate_kms_key.html | https://support.icompaas.com/support/solutions/articles/62000233436-ensure-cloudwatch-log-groups-are-protected-by-aws-kms | https://varunmanik1.medium.com/proactively-mitigating-a-medium-severity-prowler-issue-enabling-kms-encryption-for-cloudwatch-logs-51d43416c7fc;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_kms_encryption_enabled-093397426920-eu-west-1-/conote/cloudtrail;aws;cloudwatch_log_group_kms_encryption_enabled;CloudWatch log group is encrypted with an AWS KMS key;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Effects/Data Exposure;PASS;Log Group /conote/cloudtrail does have AWS KMS key arn:aws:kms:eu-west-1:093397426920:key/48351b0d-df2b-412a-a9de-8df19bc88c0b associated.;False;cloudwatch;;medium;Other;arn:aws:logs:eu-west-1:093397426920:log-group:/conote/cloudtrail:*;/conote/cloudtrail;;;aws;eu-west-1;**CloudWatch log groups** are assessed for **at-rest encryption** by checking if an **AWS KMS key** is associated with the log group via `kmsKeyId`.;"Without a **customer-managed KMS key**, logs rely on service-managed encryption, limiting control and auditability.
+- Confidentiality: weaker key-policy barriers against unauthorized reads
+- Integrity/availability: no custom rotation or rapid revoke, hindering incident response and compliance";;"Associate each log group with a **customer-managed KMS key** via `kmsKeyId`.
+- Enforce **least privilege** in key and IAM policies, granting `kms:Decrypt` only to required principals
+- Enable rotation and monitor key usage
+- Separate keys by app/tenant to support **defense in depth** and rapid revocation";https://hub.prowler.com/check/cloudwatch_log_group_kms_encryption_enabled;"```yaml
+# CloudFormation: Encrypt a CloudWatch Log Group with KMS
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      KmsKeyId: arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>  # Critical: associates a CMK to encrypt the log group
+```";"```hcl
+# Encrypt a CloudWatch Log Group with KMS
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name       = ""<example_resource_name>""
+  kms_key_id = ""arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>"" # Critical: associates a CMK to encrypt the log group
+}
+```";aws logs associate-kms-key --log-group-name <LOG_GROUP_NAME> --kms-key-id arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Click Create log group and enter a name
+3. Under Encryption, select KMS key and provide the key ARN
+4. Click Create log group
+5. For existing log groups, the console cannot attach a KMS key; use the CLI command provided";GxP-EU-Annex-11: 7.1-data-storage-damage-protection | GxP-21-CFR-Part-11: 11.30 | ISO27001-2022: A.8.11, A.8.15, A.8.16, A.8.24 | NIST-CSF-2.0: ds_1, ds_5 | CCC-v2025.10: CCC.Core.CN02.AR01 | SOC2: cc_7_3, pi_1_4 | PCI-4.0: 10.3.2.3, 10.3.3.5, 10.3.4.4, 3.5.1.4, 8.3.2.8, A1.2.1.9 | C5-2025: OIS-04.01AC, OIS-08.02B, AM-01.01AC, OPS-11.02AC, OPS-13.03B, OPS-14.03B, OPS-26.05B, OPS-26.01AS, OPS-31.01B, IAM-07.03B, CRY-01.02AC, CRY-05.02B, CRY-05.01AC, PSS-04.01B, PSS-04.04B, PSS-12.02B | NIST-CSF-1.1: ds_1 | RBI-Cyber-Security-Framework: annex_i_1_3 | FedRAMP-Low-Revision-4: au-9 | KISA-ISMS-P-2023-korean: 2.7.2, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: au_9_3, cp_9_d, sc_8_3, sc_8_4, sc_13_a, sc_28_1, si_19_4 | NIST-800-171-Revision-2: 3_3_8, 3_13_11, 3_13_16 | AWS-AI-Security-Framework-1.0: AISF-INFRA-05 | MITRE-ATTACK: T1040 | CISA: your-systems-3, your-data-2 | PCI-3.2.1: 3.4, 3.4.1, 3.4.1.a, 3.4.1.c, 3.4.a, 3.4.b, 3.4.d, 8.2, 8.2.1, 8.2.1.a | FedRamp-Moderate-Revision-4: au-9, sc-28 | GDPR: article_32 | AWS-Well-Architected-Framework-Security-Pillar: SEC08-BP02 | KISA-ISMS-P-2023: 2.7.2, 2.10.1, 2.10.2 | SecNumCloud-3.2: 10.1, 12.7 | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_ii_a, 164_312_a_2_iv, 164_312_e_2_ii | NIST-800-53-Revision-4: au_9, sc_28;encryption;;;;5.50.0;https://docs.aws.amazon.com/cli/latest/reference/logs/associate-kms-key.html | https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group | https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/logs/client/associate_kms_key.html | https://support.icompaas.com/support/solutions/articles/62000233436-ensure-cloudwatch-log-groups-are-protected-by-aws-kms | https://varunmanik1.medium.com/proactively-mitigating-a-medium-severity-prowler-issue-enabling-kms-encryption-for-cloudwatch-logs-51d43416c7fc;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_kms_encryption_enabled-093397426920-eu-west-1-aws-waf-logs-conote;aws;cloudwatch_log_group_kms_encryption_enabled;CloudWatch log group is encrypted with an AWS KMS key;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Effects/Data Exposure;PASS;Log Group aws-waf-logs-conote does have AWS KMS key arn:aws:kms:eu-west-1:093397426920:key/48351b0d-df2b-412a-a9de-8df19bc88c0b associated.;False;cloudwatch;;medium;Other;arn:aws:logs:eu-west-1:093397426920:log-group:aws-waf-logs-conote:*;aws-waf-logs-conote;;;aws;eu-west-1;**CloudWatch log groups** are assessed for **at-rest encryption** by checking if an **AWS KMS key** is associated with the log group via `kmsKeyId`.;"Without a **customer-managed KMS key**, logs rely on service-managed encryption, limiting control and auditability.
+- Confidentiality: weaker key-policy barriers against unauthorized reads
+- Integrity/availability: no custom rotation or rapid revoke, hindering incident response and compliance";;"Associate each log group with a **customer-managed KMS key** via `kmsKeyId`.
+- Enforce **least privilege** in key and IAM policies, granting `kms:Decrypt` only to required principals
+- Enable rotation and monitor key usage
+- Separate keys by app/tenant to support **defense in depth** and rapid revocation";https://hub.prowler.com/check/cloudwatch_log_group_kms_encryption_enabled;"```yaml
+# CloudFormation: Encrypt a CloudWatch Log Group with KMS
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      KmsKeyId: arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>  # Critical: associates a CMK to encrypt the log group
+```";"```hcl
+# Encrypt a CloudWatch Log Group with KMS
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name       = ""<example_resource_name>""
+  kms_key_id = ""arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>"" # Critical: associates a CMK to encrypt the log group
+}
+```";aws logs associate-kms-key --log-group-name <LOG_GROUP_NAME> --kms-key-id arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Click Create log group and enter a name
+3. Under Encryption, select KMS key and provide the key ARN
+4. Click Create log group
+5. For existing log groups, the console cannot attach a KMS key; use the CLI command provided";GxP-EU-Annex-11: 7.1-data-storage-damage-protection | GxP-21-CFR-Part-11: 11.30 | ISO27001-2022: A.8.11, A.8.15, A.8.16, A.8.24 | NIST-CSF-2.0: ds_1, ds_5 | CCC-v2025.10: CCC.Core.CN02.AR01 | SOC2: cc_7_3, pi_1_4 | PCI-4.0: 10.3.2.3, 10.3.3.5, 10.3.4.4, 3.5.1.4, 8.3.2.8, A1.2.1.9 | C5-2025: OIS-04.01AC, OIS-08.02B, AM-01.01AC, OPS-11.02AC, OPS-13.03B, OPS-14.03B, OPS-26.05B, OPS-26.01AS, OPS-31.01B, IAM-07.03B, CRY-01.02AC, CRY-05.02B, CRY-05.01AC, PSS-04.01B, PSS-04.04B, PSS-12.02B | NIST-CSF-1.1: ds_1 | RBI-Cyber-Security-Framework: annex_i_1_3 | FedRAMP-Low-Revision-4: au-9 | KISA-ISMS-P-2023-korean: 2.7.2, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: au_9_3, cp_9_d, sc_8_3, sc_8_4, sc_13_a, sc_28_1, si_19_4 | NIST-800-171-Revision-2: 3_3_8, 3_13_11, 3_13_16 | AWS-AI-Security-Framework-1.0: AISF-INFRA-05 | MITRE-ATTACK: T1040 | CISA: your-systems-3, your-data-2 | PCI-3.2.1: 3.4, 3.4.1, 3.4.1.a, 3.4.1.c, 3.4.a, 3.4.b, 3.4.d, 8.2, 8.2.1, 8.2.1.a | FedRamp-Moderate-Revision-4: au-9, sc-28 | GDPR: article_32 | AWS-Well-Architected-Framework-Security-Pillar: SEC08-BP02 | KISA-ISMS-P-2023: 2.7.2, 2.10.1, 2.10.2 | SecNumCloud-3.2: 10.1, 12.7 | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_ii_a, 164_312_a_2_iv, 164_312_e_2_ii | NIST-800-53-Revision-4: au_9, sc_28;encryption;;;;5.50.0;https://docs.aws.amazon.com/cli/latest/reference/logs/associate-kms-key.html | https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group | https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/logs/client/associate_kms_key.html | https://support.icompaas.com/support/solutions/articles/62000233436-ensure-cloudwatch-log-groups-are-protected-by-aws-kms | https://varunmanik1.medium.com/proactively-mitigating-a-medium-severity-prowler-issue-enabling-kms-encryption-for-cloudwatch-logs-51d43416c7fc;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_kms_encryption_enabled-093397426920-eu-west-1-/conote/vpc-flow-logs;aws;cloudwatch_log_group_kms_encryption_enabled;CloudWatch log group is encrypted with an AWS KMS key;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Effects/Data Exposure;PASS;Log Group /conote/vpc-flow-logs does have AWS KMS key arn:aws:kms:eu-west-1:093397426920:key/48351b0d-df2b-412a-a9de-8df19bc88c0b associated.;False;cloudwatch;;medium;Other;arn:aws:logs:eu-west-1:093397426920:log-group:/conote/vpc-flow-logs:*;/conote/vpc-flow-logs;;;aws;eu-west-1;**CloudWatch log groups** are assessed for **at-rest encryption** by checking if an **AWS KMS key** is associated with the log group via `kmsKeyId`.;"Without a **customer-managed KMS key**, logs rely on service-managed encryption, limiting control and auditability.
+- Confidentiality: weaker key-policy barriers against unauthorized reads
+- Integrity/availability: no custom rotation or rapid revoke, hindering incident response and compliance";;"Associate each log group with a **customer-managed KMS key** via `kmsKeyId`.
+- Enforce **least privilege** in key and IAM policies, granting `kms:Decrypt` only to required principals
+- Enable rotation and monitor key usage
+- Separate keys by app/tenant to support **defense in depth** and rapid revocation";https://hub.prowler.com/check/cloudwatch_log_group_kms_encryption_enabled;"```yaml
+# CloudFormation: Encrypt a CloudWatch Log Group with KMS
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      KmsKeyId: arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>  # Critical: associates a CMK to encrypt the log group
+```";"```hcl
+# Encrypt a CloudWatch Log Group with KMS
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name       = ""<example_resource_name>""
+  kms_key_id = ""arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>"" # Critical: associates a CMK to encrypt the log group
+}
+```";aws logs associate-kms-key --log-group-name <LOG_GROUP_NAME> --kms-key-id arn:aws:kms:<REGION>:<ACCOUNT_ID>:key/<KEY_ID>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Click Create log group and enter a name
+3. Under Encryption, select KMS key and provide the key ARN
+4. Click Create log group
+5. For existing log groups, the console cannot attach a KMS key; use the CLI command provided";GxP-EU-Annex-11: 7.1-data-storage-damage-protection | GxP-21-CFR-Part-11: 11.30 | ISO27001-2022: A.8.11, A.8.15, A.8.16, A.8.24 | NIST-CSF-2.0: ds_1, ds_5 | CCC-v2025.10: CCC.Core.CN02.AR01 | SOC2: cc_7_3, pi_1_4 | PCI-4.0: 10.3.2.3, 10.3.3.5, 10.3.4.4, 3.5.1.4, 8.3.2.8, A1.2.1.9 | C5-2025: OIS-04.01AC, OIS-08.02B, AM-01.01AC, OPS-11.02AC, OPS-13.03B, OPS-14.03B, OPS-26.05B, OPS-26.01AS, OPS-31.01B, IAM-07.03B, CRY-01.02AC, CRY-05.02B, CRY-05.01AC, PSS-04.01B, PSS-04.04B, PSS-12.02B | NIST-CSF-1.1: ds_1 | RBI-Cyber-Security-Framework: annex_i_1_3 | FedRAMP-Low-Revision-4: au-9 | KISA-ISMS-P-2023-korean: 2.7.2, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: au_9_3, cp_9_d, sc_8_3, sc_8_4, sc_13_a, sc_28_1, si_19_4 | NIST-800-171-Revision-2: 3_3_8, 3_13_11, 3_13_16 | AWS-AI-Security-Framework-1.0: AISF-INFRA-05 | MITRE-ATTACK: T1040 | CISA: your-systems-3, your-data-2 | PCI-3.2.1: 3.4, 3.4.1, 3.4.1.a, 3.4.1.c, 3.4.a, 3.4.b, 3.4.d, 8.2, 8.2.1, 8.2.1.a | FedRamp-Moderate-Revision-4: au-9, sc-28 | GDPR: article_32 | AWS-Well-Architected-Framework-Security-Pillar: SEC08-BP02 | KISA-ISMS-P-2023: 2.7.2, 2.10.1, 2.10.2 | SecNumCloud-3.2: 10.1, 12.7 | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_ii_a, 164_312_a_2_iv, 164_312_e_2_ii | NIST-800-53-Revision-4: au_9, sc_28;encryption;;;;5.50.0;https://docs.aws.amazon.com/cli/latest/reference/logs/associate-kms-key.html | https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group | https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/logs/client/associate_kms_key.html | https://support.icompaas.com/support/solutions/articles/62000233436-ensure-cloudwatch-log-groups-are-protected-by-aws-kms | https://varunmanik1.medium.com/proactively-mitigating-a-medium-severity-prowler-issue-enabling-kms-encryption-for-cloudwatch-logs-51d43416c7fc;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-093397426920-eu-west-1-/aws/eks/conote-eks/cluster;aws;cloudwatch_log_group_retention_policy_specific_days_enabled;CloudWatch log group has a retention policy of at least the configured minimum days or never expires;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA) | Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS | Software and Configuration Checks/Industry and Regulatory Standards/SOC 2;PASS;Log Group /aws/eks/conote-eks/cluster comply with 365 days retention period since it has 365 days.;False;cloudwatch;;medium;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:/aws/eks/conote-eks/cluster:*;/aws/eks/conote-eks/cluster;;;aws;eu-west-1;**CloudWatch Log Groups** are assessed for a retention period at or above the configured threshold (e.g., `365` days) or for being set to **never expire**. Log groups with shorter retention are identified.;Short log retention erodes audit evidence. Adversaries can wait out the window, creating gaps in detection, forensics, and compliance reporting. This degrades the **availability** of historical logs and the **integrity** of incident timelines.;;Define a minimum retention baseline (e.g., `>=365` days) aligned to legal and investigative needs. Apply it consistently with documented exceptions. Automate enforcement, monitor changes, and restrict who can modify retention under **least privilege** and **defense in depth**.;https://hub.prowler.com/check/cloudwatch_log_group_retention_policy_specific_days_enabled;"```yaml
+# CloudFormation: set retention on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: ""<example_resource_name>""
+      RetentionInDays: <DAYS>  # Critical: sets log retention to the required minimum to pass the check
+```";"```hcl
+# Set retention on a CloudWatch Log Group
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name              = ""<example_resource_name>""
+  retention_in_days = <DAYS> # Critical: set to at least the required minimum to pass the check
+}
+```";aws logs put-retention-policy --log-group-name <LOG_GROUP_NAME> --retention-in-days <DAYS>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Select the target log group
+3. In the Expire events after/Retention column, click the current value
+4. Choose a retention value >= <DAYS> or select Never expire
+5. Click Save";GxP-21-CFR-Part-11: 11.10-c, 11.10-e | ISO27001-2022: A.8.15, A.8.16 | NIS2: 1.1.1.h, 3.2.3.c, 3.2.5, 4.2.2.f | CCC-v2025.10: CCC.Logging.CN02.AR01, CCC.Logging.CN02.AR02 | FFIEC: d2-ma-ma-b-1 | SOC2: cc_7_2, cc_7_3, cc_c_1_2 | ProwlerThreatScore-1.0: 3.2.2 | PCI-4.0: 10.5.1.4, 3.2.1.3, 3.3.1.1.3, 3.3.1.3.3, 3.3.2.3, 3.3.3.3, 5.3.4.11 | C5-2025: AM-01.01AC, OPS-11.02AC, OPS-14.01B, OPS-14.02B, OPS-26.05B, OPS-26.01AS, PI-03.02B, PSS-04.01B | RBI-Cyber-Security-Framework: annex_i_7_4 | ENS-RD2022: op.exp.8.r3.aws.cw.1 | FedRAMP-Low-Revision-4: au-11 | KISA-ISMS-P-2023-korean: 2.9.4, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: ac_16_b, au_6_3, au_6_4, au_6_6, au_6_9, au_10, au_11, au_11_1, au_12_1, au_12_2, au_12_3, au_14_a, au_14_b, ca_7_b, pm_14_a_1, pm_14_b, pm_21_b, pm_31, sc_28_2, si_4_17, si_12 | NIST-800-171-Revision-2: 3_3_1, 3_6_1, 3_6_2 | PCI-3.2.1: 10.1, 10.7, 10.7.b, 10.7.c | FedRamp-Moderate-Revision-4: au-6-1-3, au-11, si-12 | AWS-Well-Architected-Framework-Security-Pillar: SEC03-BP06 | KISA-ISMS-P-2023: 2.9.4, 2.10.1, 2.10.2 | SecNumCloud-3.2: 12.6 | HIPAA: 164_312_b | NIST-800-53-Revision-4: au_11, si_12;logging | forensics-ready;;;;5.50.0;https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/CloudWatchLogs/cloudwatch-logs-retention-period.html | https://boto3.amazonaws.com/v1/documentation/api/1.26.93/reference/services/logs/client/put_retention_policy.html | https://medium.com/pareture/aws-cloudwatch-log-group-retention-periods-bb8a2fb9c358 | https://www.blinkops.com/blog/cloudwatch-retention | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Logs.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-093397426920-eu-west-1-/conote/cloudtrail;aws;cloudwatch_log_group_retention_policy_specific_days_enabled;CloudWatch log group has a retention policy of at least the configured minimum days or never expires;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA) | Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS | Software and Configuration Checks/Industry and Regulatory Standards/SOC 2;PASS;Log Group /conote/cloudtrail comply with 365 days retention period since it has 365 days.;False;cloudwatch;;medium;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:/conote/cloudtrail:*;/conote/cloudtrail;;;aws;eu-west-1;**CloudWatch Log Groups** are assessed for a retention period at or above the configured threshold (e.g., `365` days) or for being set to **never expire**. Log groups with shorter retention are identified.;Short log retention erodes audit evidence. Adversaries can wait out the window, creating gaps in detection, forensics, and compliance reporting. This degrades the **availability** of historical logs and the **integrity** of incident timelines.;;Define a minimum retention baseline (e.g., `>=365` days) aligned to legal and investigative needs. Apply it consistently with documented exceptions. Automate enforcement, monitor changes, and restrict who can modify retention under **least privilege** and **defense in depth**.;https://hub.prowler.com/check/cloudwatch_log_group_retention_policy_specific_days_enabled;"```yaml
+# CloudFormation: set retention on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: ""<example_resource_name>""
+      RetentionInDays: <DAYS>  # Critical: sets log retention to the required minimum to pass the check
+```";"```hcl
+# Set retention on a CloudWatch Log Group
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name              = ""<example_resource_name>""
+  retention_in_days = <DAYS> # Critical: set to at least the required minimum to pass the check
+}
+```";aws logs put-retention-policy --log-group-name <LOG_GROUP_NAME> --retention-in-days <DAYS>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Select the target log group
+3. In the Expire events after/Retention column, click the current value
+4. Choose a retention value >= <DAYS> or select Never expire
+5. Click Save";GxP-21-CFR-Part-11: 11.10-c, 11.10-e | ISO27001-2022: A.8.15, A.8.16 | NIS2: 1.1.1.h, 3.2.3.c, 3.2.5, 4.2.2.f | CCC-v2025.10: CCC.Logging.CN02.AR01, CCC.Logging.CN02.AR02 | FFIEC: d2-ma-ma-b-1 | SOC2: cc_7_2, cc_7_3, cc_c_1_2 | ProwlerThreatScore-1.0: 3.2.2 | PCI-4.0: 10.5.1.4, 3.2.1.3, 3.3.1.1.3, 3.3.1.3.3, 3.3.2.3, 3.3.3.3, 5.3.4.11 | C5-2025: AM-01.01AC, OPS-11.02AC, OPS-14.01B, OPS-14.02B, OPS-26.05B, OPS-26.01AS, PI-03.02B, PSS-04.01B | RBI-Cyber-Security-Framework: annex_i_7_4 | ENS-RD2022: op.exp.8.r3.aws.cw.1 | FedRAMP-Low-Revision-4: au-11 | KISA-ISMS-P-2023-korean: 2.9.4, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: ac_16_b, au_6_3, au_6_4, au_6_6, au_6_9, au_10, au_11, au_11_1, au_12_1, au_12_2, au_12_3, au_14_a, au_14_b, ca_7_b, pm_14_a_1, pm_14_b, pm_21_b, pm_31, sc_28_2, si_4_17, si_12 | NIST-800-171-Revision-2: 3_3_1, 3_6_1, 3_6_2 | PCI-3.2.1: 10.1, 10.7, 10.7.b, 10.7.c | FedRamp-Moderate-Revision-4: au-6-1-3, au-11, si-12 | AWS-Well-Architected-Framework-Security-Pillar: SEC03-BP06 | KISA-ISMS-P-2023: 2.9.4, 2.10.1, 2.10.2 | SecNumCloud-3.2: 12.6 | HIPAA: 164_312_b | NIST-800-53-Revision-4: au_11, si_12;logging | forensics-ready;;;;5.50.0;https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/CloudWatchLogs/cloudwatch-logs-retention-period.html | https://boto3.amazonaws.com/v1/documentation/api/1.26.93/reference/services/logs/client/put_retention_policy.html | https://medium.com/pareture/aws-cloudwatch-log-group-retention-periods-bb8a2fb9c358 | https://www.blinkops.com/blog/cloudwatch-retention | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Logs.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-093397426920-eu-west-1-aws-waf-logs-conote;aws;cloudwatch_log_group_retention_policy_specific_days_enabled;CloudWatch log group has a retention policy of at least the configured minimum days or never expires;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA) | Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS | Software and Configuration Checks/Industry and Regulatory Standards/SOC 2;PASS;Log Group aws-waf-logs-conote comply with 365 days retention period since it has 365 days.;False;cloudwatch;;medium;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:aws-waf-logs-conote:*;aws-waf-logs-conote;;;aws;eu-west-1;**CloudWatch Log Groups** are assessed for a retention period at or above the configured threshold (e.g., `365` days) or for being set to **never expire**. Log groups with shorter retention are identified.;Short log retention erodes audit evidence. Adversaries can wait out the window, creating gaps in detection, forensics, and compliance reporting. This degrades the **availability** of historical logs and the **integrity** of incident timelines.;;Define a minimum retention baseline (e.g., `>=365` days) aligned to legal and investigative needs. Apply it consistently with documented exceptions. Automate enforcement, monitor changes, and restrict who can modify retention under **least privilege** and **defense in depth**.;https://hub.prowler.com/check/cloudwatch_log_group_retention_policy_specific_days_enabled;"```yaml
+# CloudFormation: set retention on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: ""<example_resource_name>""
+      RetentionInDays: <DAYS>  # Critical: sets log retention to the required minimum to pass the check
+```";"```hcl
+# Set retention on a CloudWatch Log Group
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name              = ""<example_resource_name>""
+  retention_in_days = <DAYS> # Critical: set to at least the required minimum to pass the check
+}
+```";aws logs put-retention-policy --log-group-name <LOG_GROUP_NAME> --retention-in-days <DAYS>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Select the target log group
+3. In the Expire events after/Retention column, click the current value
+4. Choose a retention value >= <DAYS> or select Never expire
+5. Click Save";GxP-21-CFR-Part-11: 11.10-c, 11.10-e | ISO27001-2022: A.8.15, A.8.16 | NIS2: 1.1.1.h, 3.2.3.c, 3.2.5, 4.2.2.f | CCC-v2025.10: CCC.Logging.CN02.AR01, CCC.Logging.CN02.AR02 | FFIEC: d2-ma-ma-b-1 | SOC2: cc_7_2, cc_7_3, cc_c_1_2 | ProwlerThreatScore-1.0: 3.2.2 | PCI-4.0: 10.5.1.4, 3.2.1.3, 3.3.1.1.3, 3.3.1.3.3, 3.3.2.3, 3.3.3.3, 5.3.4.11 | C5-2025: AM-01.01AC, OPS-11.02AC, OPS-14.01B, OPS-14.02B, OPS-26.05B, OPS-26.01AS, PI-03.02B, PSS-04.01B | RBI-Cyber-Security-Framework: annex_i_7_4 | ENS-RD2022: op.exp.8.r3.aws.cw.1 | FedRAMP-Low-Revision-4: au-11 | KISA-ISMS-P-2023-korean: 2.9.4, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: ac_16_b, au_6_3, au_6_4, au_6_6, au_6_9, au_10, au_11, au_11_1, au_12_1, au_12_2, au_12_3, au_14_a, au_14_b, ca_7_b, pm_14_a_1, pm_14_b, pm_21_b, pm_31, sc_28_2, si_4_17, si_12 | NIST-800-171-Revision-2: 3_3_1, 3_6_1, 3_6_2 | PCI-3.2.1: 10.1, 10.7, 10.7.b, 10.7.c | FedRamp-Moderate-Revision-4: au-6-1-3, au-11, si-12 | AWS-Well-Architected-Framework-Security-Pillar: SEC03-BP06 | KISA-ISMS-P-2023: 2.9.4, 2.10.1, 2.10.2 | SecNumCloud-3.2: 12.6 | HIPAA: 164_312_b | NIST-800-53-Revision-4: au_11, si_12;logging | forensics-ready;;;;5.50.0;https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/CloudWatchLogs/cloudwatch-logs-retention-period.html | https://boto3.amazonaws.com/v1/documentation/api/1.26.93/reference/services/logs/client/put_retention_policy.html | https://medium.com/pareture/aws-cloudwatch-log-group-retention-periods-bb8a2fb9c358 | https://www.blinkops.com/blog/cloudwatch-retention | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Logs.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-093397426920-eu-west-1-/conote/vpc-flow-logs;aws;cloudwatch_log_group_retention_policy_specific_days_enabled;CloudWatch log group has a retention policy of at least the configured minimum days or never expires;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA) | Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS | Software and Configuration Checks/Industry and Regulatory Standards/SOC 2;PASS;Log Group /conote/vpc-flow-logs comply with 365 days retention period since it has 365 days.;False;cloudwatch;;medium;AwsLogsLogGroup;arn:aws:logs:eu-west-1:093397426920:log-group:/conote/vpc-flow-logs:*;/conote/vpc-flow-logs;;;aws;eu-west-1;**CloudWatch Log Groups** are assessed for a retention period at or above the configured threshold (e.g., `365` days) or for being set to **never expire**. Log groups with shorter retention are identified.;Short log retention erodes audit evidence. Adversaries can wait out the window, creating gaps in detection, forensics, and compliance reporting. This degrades the **availability** of historical logs and the **integrity** of incident timelines.;;Define a minimum retention baseline (e.g., `>=365` days) aligned to legal and investigative needs. Apply it consistently with documented exceptions. Automate enforcement, monitor changes, and restrict who can modify retention under **least privilege** and **defense in depth**.;https://hub.prowler.com/check/cloudwatch_log_group_retention_policy_specific_days_enabled;"```yaml
+# CloudFormation: set retention on a CloudWatch Log Group
+Resources:
+  <example_resource_name>:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: ""<example_resource_name>""
+      RetentionInDays: <DAYS>  # Critical: sets log retention to the required minimum to pass the check
+```";"```hcl
+# Set retention on a CloudWatch Log Group
+resource ""aws_cloudwatch_log_group"" ""<example_resource_name>"" {
+  name              = ""<example_resource_name>""
+  retention_in_days = <DAYS> # Critical: set to at least the required minimum to pass the check
+}
+```";aws logs put-retention-policy --log-group-name <LOG_GROUP_NAME> --retention-in-days <DAYS>;"1. In the AWS Console, go to CloudWatch > Log groups
+2. Select the target log group
+3. In the Expire events after/Retention column, click the current value
+4. Choose a retention value >= <DAYS> or select Never expire
+5. Click Save";GxP-21-CFR-Part-11: 11.10-c, 11.10-e | ISO27001-2022: A.8.15, A.8.16 | NIS2: 1.1.1.h, 3.2.3.c, 3.2.5, 4.2.2.f | CCC-v2025.10: CCC.Logging.CN02.AR01, CCC.Logging.CN02.AR02 | FFIEC: d2-ma-ma-b-1 | SOC2: cc_7_2, cc_7_3, cc_c_1_2 | ProwlerThreatScore-1.0: 3.2.2 | PCI-4.0: 10.5.1.4, 3.2.1.3, 3.3.1.1.3, 3.3.1.3.3, 3.3.2.3, 3.3.3.3, 5.3.4.11 | C5-2025: AM-01.01AC, OPS-11.02AC, OPS-14.01B, OPS-14.02B, OPS-26.05B, OPS-26.01AS, PI-03.02B, PSS-04.01B | RBI-Cyber-Security-Framework: annex_i_7_4 | ENS-RD2022: op.exp.8.r3.aws.cw.1 | FedRAMP-Low-Revision-4: au-11 | KISA-ISMS-P-2023-korean: 2.9.4, 2.10.1, 2.10.2 | NIST-800-53-Revision-5: ac_16_b, au_6_3, au_6_4, au_6_6, au_6_9, au_10, au_11, au_11_1, au_12_1, au_12_2, au_12_3, au_14_a, au_14_b, ca_7_b, pm_14_a_1, pm_14_b, pm_21_b, pm_31, sc_28_2, si_4_17, si_12 | NIST-800-171-Revision-2: 3_3_1, 3_6_1, 3_6_2 | PCI-3.2.1: 10.1, 10.7, 10.7.b, 10.7.c | FedRamp-Moderate-Revision-4: au-6-1-3, au-11, si-12 | AWS-Well-Architected-Framework-Security-Pillar: SEC03-BP06 | KISA-ISMS-P-2023: 2.9.4, 2.10.1, 2.10.2 | SecNumCloud-3.2: 12.6 | HIPAA: 164_312_b | NIST-800-53-Revision-4: au_11, si_12;logging | forensics-ready;;;;5.50.0;https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/CloudWatchLogs/cloudwatch-logs-retention-period.html | https://boto3.amazonaws.com/v1/documentation/api/1.26.93/reference/services/logs/client/put_retention_policy.html | https://medium.com/pareture/aws-cloudwatch-log-group-retention-periods-bb8a2fb9c358 | https://www.blinkops.com/blog/cloudwatch-retention | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Logs.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-ec2_instance_managed_by_ssm-093397426920-eu-west-1-i-0271e722a6ab663d5;aws;ec2_instance_managed_by_ssm;EC2 instance is managed by AWS Systems Manager or not running;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Patch Management;FAIL;EC2 Instance i-0271e722a6ab663d5 is not managed by Systems Manager.;False;ec2;;medium;AwsEc2Instance;arn:aws:ec2:eu-west-1:093397426920:instance/i-0271e722a6ab663d5;i-0271e722a6ab663d5;;aws:ec2launchtemplate:id=lt-03bd199eba10c9436 | k8s.io/cluster-autoscaler/enabled=true | eks:nodegroup-name=conote-nodes | kubernetes.io/cluster/conote-eks=owned | eks:cluster-name=conote-eks | aws:ec2launchtemplate:version=1 | aws:eks:cluster-name=conote-eks | k8s.io/cluster-autoscaler/conote-eks=owned | aws:autoscaling:groupName=eks-conote-nodes-82d13204-2f50-0f8d-94f3-56daf42132b4 | aws:ec2:fleet-id=fleet-aa370307-1f0e-64b6-0e38-8f00b0830123;aws;eu-west-1;"**EC2 instances** are assessed for enrollment as **Systems Manager managed nodes**. Running instances lacking Systems Manager registration are marked as unmanaged; instances in `stopped`, `terminated`, or `pending` states are noted separately.";Unmanaged instances lack centralized patching, inventory, and secure remote access. This increases exposure to brute force on SSH/RDP, delayed patching, and poor visibility. Exploits can enable lateral movement and persistence, degrading confidentiality, integrity, and availability.;;Enroll all instances as **Systems Manager managed nodes**. Prefer **Session Manager** over SSH/RDP, restrict inbound admin ports, and use **least privilege** roles. Ensure connectivity to SSM endpoints (or private endpoints), automate patching and inventory, and monitor activity for defense-in-depth.;https://hub.prowler.com/check/ec2_instance_managed_by_ssm;"```yaml
+# CloudFormation: make the instance SSM-managed by attaching the required IAM role
+Resources:
+  <example_resource_name>Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore  # CRITICAL: grants SSM permissions required for management
+
+  <example_resource_name>InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref <example_resource_name>Role
+
+  <example_resource_name>Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-<example_resource_id>
+      InstanceType: t3.micro
+      IamInstanceProfile: !Ref <example_resource_name>InstanceProfile  # CRITICAL: attaches the SSM-enabled role to the instance
+```";"```hcl
+# Terraform: make the instance SSM-managed by attaching the required IAM role
+resource ""aws_iam_role"" ""<example_resource_name>"" {
+  name               = ""<example_resource_name>""
+  assume_role_policy = jsonencode({
+    Version = ""2012-10-17""
+    Statement = [{
+      Effect = ""Allow""
+      Principal = { Service = ""ec2.amazonaws.com"" }
+      Action   = ""sts:AssumeRole""
+    }]
+  })
+}
+
+resource ""aws_iam_role_policy_attachment"" ""<example_resource_name>_ssm"" {
+  role       = aws_iam_role.<example_resource_name>.name
+  policy_arn = ""arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore""  # CRITICAL: grants SSM permissions required for management
+}
+
+resource ""aws_iam_instance_profile"" ""<example_resource_name>"" {
+  name = ""<example_resource_name>""
+  role = aws_iam_role.<example_resource_name>.name
+}
+
+resource ""aws_instance"" ""<example_resource_name>"" {
+  ami                  = ""ami-<example_resource_id>""
+  instance_type        = ""t3.micro""
+  iam_instance_profile = aws_iam_instance_profile.<example_resource_name>.name  # CRITICAL: attaches the SSM-enabled role to the instance
+}
+```";aws ec2 stop-instances --instance-ids <INSTANCE_ID>;"1. In IAM console: Create role > AWS service > EC2 > Next; attach policy ""AmazonSSMManagedInstanceCore""; Create role
+2. In EC2 console: Instances > select the instance > Actions > Security > Modify IAM role > choose the role created above > Update IAM role
+3. Wait a few minutes; in Systems Manager console: Managed nodes, verify the instance shows as Online
+4. If the instance OS does not include SSM Agent by default, install the SSM Agent for that OS, then verify again";AWS-Foundational-Security-Best-Practices: SSM.1 | GxP-21-CFR-Part-11: 11.10-a, 11.10-h | ISO27001-2022: A.5.26 | NIST-CSF-2.0: ac_3 | FFIEC: d1-g-it-b-1, d3-pc-im-b-5 | SOC2: cc_3_2, cc_7_1 | NIST-CSF-1.1: am_1, am_2, ds_3, ds_7, ds_8, ip_1, ip_2, ip_12 | RBI-Cyber-Security-Framework: annex_i_1_1 | ENS-RD2022: op.acc.4.aws.iam.6, op.acc.4.aws.sys.1, op.exp.1.aws.sys.1, op.exp.4.aws.sys.2, op.exp.4.r2.aws.sys.1, op.exp.9.aws.img.1, op.acc.4.aws.iam.3 | FedRAMP-Low-Revision-4: cm-8, sa-3 | KISA-ISMS-P-2023-korean: 2.6.2, 2.10.2 | NIST-800-53-Revision-5: cm_2_a, cm_2_b, cm_2_b_1, cm_2_b_2, cm_2_b_3, cm_2_2, cm_3_3, cm_6, cm_8_1, cm_8_2, cm_8_3_a, cm_8_6, cm_8_a, cm_8_a_1, cm_8_a_2, cm_8_a_3, cm_8_a_4, cm_8_a_5, cm_8_b, si_3_c_2 | NIST-800-171-Revision-2: 3_4_1, 3_4_2, 3_4_6, 3_4_9, 3_14_2 | CISA: your-systems-1 | FedRamp-Moderate-Revision-4: cm-2, cm-7-a, cm-8-1, cm-8-3-a, sa-3-a, sa-10, si-2-2, si-7-1 | ASD-Essential-Eight-Nov 2023: E8-1.1, E8-2.1, E8-2.6, E8-2.7 | AWS-Well-Architected-Framework-Security-Pillar: SEC01-BP06, SEC06-BP04, SEC06-BP05 | KISA-ISMS-P-2023: 2.6.2, 2.10.2 | SecNumCloud-3.2: 8.1, 12.10, 12.12 | HIPAA: 164_308_a_5_ii_b | NIST-800-53-Revision-4: cm_2, cm_7, cm_8_1, cm_8_3, sa_3, sa_10, si_2_2, si_7_1;node-security;;;;5.50.0;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/SSM/ssm-managed-instances.html | https://docs.aws.amazon.com/systems-manager/latest/userguide/managed_instances.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-ec2_instance_managed_by_ssm-093397426920-eu-west-1-i-0327d86cc2e0a5255;aws;ec2_instance_managed_by_ssm;EC2 instance is managed by AWS Systems Manager or not running;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Patch Management;FAIL;EC2 Instance i-0327d86cc2e0a5255 is not managed by Systems Manager.;False;ec2;;medium;AwsEc2Instance;arn:aws:ec2:eu-west-1:093397426920:instance/i-0327d86cc2e0a5255;i-0327d86cc2e0a5255;;eks:nodegroup-name=conote-nodes | eks:cluster-name=conote-eks | aws:ec2launchtemplate:id=lt-03bd199eba10c9436 | aws:ec2launchtemplate:version=1 | k8s.io/cluster-autoscaler/conote-eks=owned | aws:eks:cluster-name=conote-eks | k8s.io/cluster-autoscaler/enabled=true | aws:autoscaling:groupName=eks-conote-nodes-82d13204-2f50-0f8d-94f3-56daf42132b4 | aws:ec2:fleet-id=fleet-20bd89a5-37ac-4e3e-0c10-070252d3d14e | kubernetes.io/cluster/conote-eks=owned;aws;eu-west-1;"**EC2 instances** are assessed for enrollment as **Systems Manager managed nodes**. Running instances lacking Systems Manager registration are marked as unmanaged; instances in `stopped`, `terminated`, or `pending` states are noted separately.";Unmanaged instances lack centralized patching, inventory, and secure remote access. This increases exposure to brute force on SSH/RDP, delayed patching, and poor visibility. Exploits can enable lateral movement and persistence, degrading confidentiality, integrity, and availability.;;Enroll all instances as **Systems Manager managed nodes**. Prefer **Session Manager** over SSH/RDP, restrict inbound admin ports, and use **least privilege** roles. Ensure connectivity to SSM endpoints (or private endpoints), automate patching and inventory, and monitor activity for defense-in-depth.;https://hub.prowler.com/check/ec2_instance_managed_by_ssm;"```yaml
+# CloudFormation: make the instance SSM-managed by attaching the required IAM role
+Resources:
+  <example_resource_name>Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore  # CRITICAL: grants SSM permissions required for management
+
+  <example_resource_name>InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref <example_resource_name>Role
+
+  <example_resource_name>Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-<example_resource_id>
+      InstanceType: t3.micro
+      IamInstanceProfile: !Ref <example_resource_name>InstanceProfile  # CRITICAL: attaches the SSM-enabled role to the instance
+```";"```hcl
+# Terraform: make the instance SSM-managed by attaching the required IAM role
+resource ""aws_iam_role"" ""<example_resource_name>"" {
+  name               = ""<example_resource_name>""
+  assume_role_policy = jsonencode({
+    Version = ""2012-10-17""
+    Statement = [{
+      Effect = ""Allow""
+      Principal = { Service = ""ec2.amazonaws.com"" }
+      Action   = ""sts:AssumeRole""
+    }]
+  })
+}
+
+resource ""aws_iam_role_policy_attachment"" ""<example_resource_name>_ssm"" {
+  role       = aws_iam_role.<example_resource_name>.name
+  policy_arn = ""arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore""  # CRITICAL: grants SSM permissions required for management
+}
+
+resource ""aws_iam_instance_profile"" ""<example_resource_name>"" {
+  name = ""<example_resource_name>""
+  role = aws_iam_role.<example_resource_name>.name
+}
+
+resource ""aws_instance"" ""<example_resource_name>"" {
+  ami                  = ""ami-<example_resource_id>""
+  instance_type        = ""t3.micro""
+  iam_instance_profile = aws_iam_instance_profile.<example_resource_name>.name  # CRITICAL: attaches the SSM-enabled role to the instance
+}
+```";aws ec2 stop-instances --instance-ids <INSTANCE_ID>;"1. In IAM console: Create role > AWS service > EC2 > Next; attach policy ""AmazonSSMManagedInstanceCore""; Create role
+2. In EC2 console: Instances > select the instance > Actions > Security > Modify IAM role > choose the role created above > Update IAM role
+3. Wait a few minutes; in Systems Manager console: Managed nodes, verify the instance shows as Online
+4. If the instance OS does not include SSM Agent by default, install the SSM Agent for that OS, then verify again";AWS-Foundational-Security-Best-Practices: SSM.1 | GxP-21-CFR-Part-11: 11.10-a, 11.10-h | ISO27001-2022: A.5.26 | NIST-CSF-2.0: ac_3 | FFIEC: d1-g-it-b-1, d3-pc-im-b-5 | SOC2: cc_3_2, cc_7_1 | NIST-CSF-1.1: am_1, am_2, ds_3, ds_7, ds_8, ip_1, ip_2, ip_12 | RBI-Cyber-Security-Framework: annex_i_1_1 | ENS-RD2022: op.acc.4.aws.iam.6, op.acc.4.aws.sys.1, op.exp.1.aws.sys.1, op.exp.4.aws.sys.2, op.exp.4.r2.aws.sys.1, op.exp.9.aws.img.1, op.acc.4.aws.iam.3 | FedRAMP-Low-Revision-4: cm-8, sa-3 | KISA-ISMS-P-2023-korean: 2.6.2, 2.10.2 | NIST-800-53-Revision-5: cm_2_a, cm_2_b, cm_2_b_1, cm_2_b_2, cm_2_b_3, cm_2_2, cm_3_3, cm_6, cm_8_1, cm_8_2, cm_8_3_a, cm_8_6, cm_8_a, cm_8_a_1, cm_8_a_2, cm_8_a_3, cm_8_a_4, cm_8_a_5, cm_8_b, si_3_c_2 | NIST-800-171-Revision-2: 3_4_1, 3_4_2, 3_4_6, 3_4_9, 3_14_2 | CISA: your-systems-1 | FedRamp-Moderate-Revision-4: cm-2, cm-7-a, cm-8-1, cm-8-3-a, sa-3-a, sa-10, si-2-2, si-7-1 | ASD-Essential-Eight-Nov 2023: E8-1.1, E8-2.1, E8-2.6, E8-2.7 | AWS-Well-Architected-Framework-Security-Pillar: SEC01-BP06, SEC06-BP04, SEC06-BP05 | KISA-ISMS-P-2023: 2.6.2, 2.10.2 | SecNumCloud-3.2: 8.1, 12.10, 12.12 | HIPAA: 164_308_a_5_ii_b | NIST-800-53-Revision-4: cm_2, cm_7, cm_8_1, cm_8_3, sa_3, sa_10, si_2_2, si_7_1;node-security;;;;5.50.0;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/SSM/ssm-managed-instances.html | https://docs.aws.amazon.com/systems-manager/latest/userguide/managed_instances.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-ec2_instance_managed_by_ssm-093397426920-eu-west-1-i-0698cc38aeeaa6d1d;aws;ec2_instance_managed_by_ssm;EC2 instance is managed by AWS Systems Manager or not running;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices | Software and Configuration Checks/Patch Management;PASS;EC2 Instance i-0698cc38aeeaa6d1d is unmanaged by Systems Manager because it is stopped.;False;ec2;;medium;AwsEc2Instance;arn:aws:ec2:eu-west-1:093397426920:instance/i-0698cc38aeeaa6d1d;i-0698cc38aeeaa6d1d;;Exposure=public-intended | Project=co-note | ManagedBy=terraform | Owner=ezra | Name=conote-app-01 | Environment=lab | Role=app;aws;eu-west-1;"**EC2 instances** are assessed for enrollment as **Systems Manager managed nodes**. Running instances lacking Systems Manager registration are marked as unmanaged; instances in `stopped`, `terminated`, or `pending` states are noted separately.";Unmanaged instances lack centralized patching, inventory, and secure remote access. This increases exposure to brute force on SSH/RDP, delayed patching, and poor visibility. Exploits can enable lateral movement and persistence, degrading confidentiality, integrity, and availability.;;Enroll all instances as **Systems Manager managed nodes**. Prefer **Session Manager** over SSH/RDP, restrict inbound admin ports, and use **least privilege** roles. Ensure connectivity to SSM endpoints (or private endpoints), automate patching and inventory, and monitor activity for defense-in-depth.;https://hub.prowler.com/check/ec2_instance_managed_by_ssm;"```yaml
+# CloudFormation: make the instance SSM-managed by attaching the required IAM role
+Resources:
+  <example_resource_name>Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore  # CRITICAL: grants SSM permissions required for management
+
+  <example_resource_name>InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref <example_resource_name>Role
+
+  <example_resource_name>Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-<example_resource_id>
+      InstanceType: t3.micro
+      IamInstanceProfile: !Ref <example_resource_name>InstanceProfile  # CRITICAL: attaches the SSM-enabled role to the instance
+```";"```hcl
+# Terraform: make the instance SSM-managed by attaching the required IAM role
+resource ""aws_iam_role"" ""<example_resource_name>"" {
+  name               = ""<example_resource_name>""
+  assume_role_policy = jsonencode({
+    Version = ""2012-10-17""
+    Statement = [{
+      Effect = ""Allow""
+      Principal = { Service = ""ec2.amazonaws.com"" }
+      Action   = ""sts:AssumeRole""
+    }]
+  })
+}
+
+resource ""aws_iam_role_policy_attachment"" ""<example_resource_name>_ssm"" {
+  role       = aws_iam_role.<example_resource_name>.name
+  policy_arn = ""arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore""  # CRITICAL: grants SSM permissions required for management
+}
+
+resource ""aws_iam_instance_profile"" ""<example_resource_name>"" {
+  name = ""<example_resource_name>""
+  role = aws_iam_role.<example_resource_name>.name
+}
+
+resource ""aws_instance"" ""<example_resource_name>"" {
+  ami                  = ""ami-<example_resource_id>""
+  instance_type        = ""t3.micro""
+  iam_instance_profile = aws_iam_instance_profile.<example_resource_name>.name  # CRITICAL: attaches the SSM-enabled role to the instance
+}
+```";aws ec2 stop-instances --instance-ids <INSTANCE_ID>;"1. In IAM console: Create role > AWS service > EC2 > Next; attach policy ""AmazonSSMManagedInstanceCore""; Create role
+2. In EC2 console: Instances > select the instance > Actions > Security > Modify IAM role > choose the role created above > Update IAM role
+3. Wait a few minutes; in Systems Manager console: Managed nodes, verify the instance shows as Online
+4. If the instance OS does not include SSM Agent by default, install the SSM Agent for that OS, then verify again";AWS-Foundational-Security-Best-Practices: SSM.1 | GxP-21-CFR-Part-11: 11.10-a, 11.10-h | ISO27001-2022: A.5.26 | NIST-CSF-2.0: ac_3 | FFIEC: d1-g-it-b-1, d3-pc-im-b-5 | SOC2: cc_3_2, cc_7_1 | NIST-CSF-1.1: am_1, am_2, ds_3, ds_7, ds_8, ip_1, ip_2, ip_12 | RBI-Cyber-Security-Framework: annex_i_1_1 | ENS-RD2022: op.acc.4.aws.iam.6, op.acc.4.aws.sys.1, op.exp.1.aws.sys.1, op.exp.4.aws.sys.2, op.exp.4.r2.aws.sys.1, op.exp.9.aws.img.1, op.acc.4.aws.iam.3 | FedRAMP-Low-Revision-4: cm-8, sa-3 | KISA-ISMS-P-2023-korean: 2.6.2, 2.10.2 | NIST-800-53-Revision-5: cm_2_a, cm_2_b, cm_2_b_1, cm_2_b_2, cm_2_b_3, cm_2_2, cm_3_3, cm_6, cm_8_1, cm_8_2, cm_8_3_a, cm_8_6, cm_8_a, cm_8_a_1, cm_8_a_2, cm_8_a_3, cm_8_a_4, cm_8_a_5, cm_8_b, si_3_c_2 | NIST-800-171-Revision-2: 3_4_1, 3_4_2, 3_4_6, 3_4_9, 3_14_2 | CISA: your-systems-1 | FedRamp-Moderate-Revision-4: cm-2, cm-7-a, cm-8-1, cm-8-3-a, sa-3-a, sa-10, si-2-2, si-7-1 | ASD-Essential-Eight-Nov 2023: E8-1.1, E8-2.1, E8-2.6, E8-2.7 | AWS-Well-Architected-Framework-Security-Pillar: SEC01-BP06, SEC06-BP04, SEC06-BP05 | KISA-ISMS-P-2023: 2.6.2, 2.10.2 | SecNumCloud-3.2: 8.1, 12.10, 12.12 | HIPAA: 164_308_a_5_ii_b | NIST-800-53-Revision-4: cm_2, cm_7, cm_8_1, cm_8_3, sa_3, sa_10, si_2_2, si_7_1;node-security;;;;5.50.0;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/SSM/ssm-managed-instances.html | https://docs.aws.amazon.com/systems-manager/latest/userguide/managed_instances.html;;
+profile: None;2026-12-11 10:53:59.921994;093397426920;;;;;;prowler-aws-ecr_registry_scan_images_on_push_enabled-093397426920-eu-west-1-093397426920;aws;ecr_registry_scan_images_on_push_enabled;ECR registry has automated image scanning enabled for all repositories;Software and Configuration Checks/AWS Security Best Practices | Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices;PASS;ECR registry 093397426920 has BASIC scanning with scan on push for all repositories.;False;ecr;;medium;Other;arn:aws:ecr:eu-west-1:093397426920:registry/093397426920;093397426920;;;aws;eu-west-1;Amazon ECR registries with repositories are evaluated for automated image scanning at the registry level -- `scan on push` or `continuous scanning` -- with scan rules that cover all repositories (no restrictive filters), for either **basic** or **enhanced** scanning. A registry whose rules specify only `MANUAL` scanning does not scan pushed images.;Without automated registry scanning, **vulnerable images** are pushed and deployed without timely detection, enabling exploitation of known CVEs (RCE, privilege escalation), supply chain compromise, and lateral movement - threatening workload integrity and data confidentiality. Repository filters narrow the same risk to whichever repositories they exclude.;;Enable registry-wide `scan on push` and ensure rules apply to all repositories (no filters). Prefer **enhanced scanning** for broader coverage, and pair with continuous scans when available. Integrate findings into CI/CD gates and alerts to enforce **defense in depth** and block promotion of risky images.;https://hub.prowler.com/check/ecr_registry_scan_images_on_push_enabled;;"```hcl
+resource ""aws_ecr_registry_scanning_configuration"" ""<example_resource_name>"" {
+  scan_type = ""ENHANCED""
+
+  rule {
+    scan_frequency = ""SCAN_ON_PUSH""  # Ensures scan on push
+    repository_filter {
+      filter      = ""*""               # Applies to all repositories
+      filter_type = ""WILDCARD""
+    }
+  }
+}
+```";aws ecr put-registry-scanning-configuration --rules 'scanFrequency=SCAN_ON_PUSH,repositoryFilters=[{filter=string,filterType=WILDCARD}]';"1. Open the AWS Management Console and go to Amazon ECR
+2. In the left menu, click Account settings (or Settings), then find Registry scanning
+3. Click Edit
+4. Set Scanning type to Enhanced scanning
+5. Enable Scan on push
+6. Under Repository filters, set Filter type to WILDCARD and Filter to *
+7. Click Save";AWS-Account-Security-Onboarding: Scan images for vulnerability on upload to ECR | CCC-v2025.10: CCC.CntrReg.CN01.AR01 | C5-2025: PSS-11.01B, PSS-11.01AC | KISA-ISMS-P-2023-korean: 2.10.2, 2.11.2 | KISA-ISMS-P-2023: 2.10.2, 2.11.2;container-security;;;;5.50.0;https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html;;

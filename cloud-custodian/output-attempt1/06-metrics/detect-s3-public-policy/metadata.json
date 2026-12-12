@@ -1,0 +1,102 @@
+{
+  "policy": {
+    "name": "detect-s3-public-policy",
+    "resource": "aws.s3",
+    "description": "Bucket policy with Principal \"*\" granting access (real public exposure, different from an incomplete public access block). NIST AC-3\n",
+    "filters": [
+      {
+        "type": "has-statement",
+        "statements": [
+          {
+            "Effect": "Allow",
+            "Principal": "*"
+          }
+        ]
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "acddea4a-3a91-4608-b2b6-5bb13fd4ca9a",
+    "start": 1795075590.646606,
+    "end_time": 1795075590.6488981,
+    "duration": 0.002292156219482422
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": "aws",
+    "metrics": null,
+    "output_dir": "output/06-metrics",
+    "cache_period": 15,
+    "dryrun": false,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:06:30.648699",
+      "Value": 0,
+      "Unit": "Count",
+      "Dimensions": [
+        {
+          "Name": "Policy",
+          "Value": "detect-s3-public-policy"
+        },
+        {
+          "Name": "ResType",
+          "Value": "aws.s3"
+        },
+        {
+          "Name": "Scope",
+          "Value": "Policy"
+        }
+      ]
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:06:30.648711",
+      "Value": 0.0011112689971923828,
+      "Unit": "Seconds",
+      "Dimensions": [
+        {
+          "Name": "Policy",
+          "Value": "detect-s3-public-policy"
+        },
+        {
+          "Name": "ResType",
+          "Value": "aws.s3"
+        },
+        {
+          "Name": "Scope",
+          "Value": "Policy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "policy": {
+    "name": "detect-public-admin-ports",
+    "resource": "aws.security-group",
+    "description": "RDP 3389, databases 3306/5432 and Docker API 2375/2376 must never be reachable from 0.0.0.0/0. NIST SP 800-53 SC-7\n",
+    "filters": [
+      {
+        "type": "ingress",
+        "IpProtocol": "tcp",
+        "Ports": [
+          3389,
+          3306,
+          5432,
+          2375,
+          2376
+        ],
+        "Cidr": {
+          "value": "0.0.0.0/0",
+          "key": "CidrIp"
+        }
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "be926bfb-70cb-4409-8b47-cedb7badbd9e",
+    "start": 1795075587.6780083,
+    "end_time": 1795075587.680796,
+    "duration": 0.0027875900268554688
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": "aws",
+    "metrics": null,
+    "output_dir": "output/06-metrics",
+    "cache_period": 15,
+    "dryrun": false,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:06:27.680627",
+      "Value": 0,
+      "Unit": "Count",
+      "Dimensions": [
+        {
+          "Name": "Policy",
+          "Value": "detect-public-admin-ports"
+        },
+        {
+          "Name": "ResType",
+          "Value": "aws.security-group"
+        },
+        {
+          "Name": "Scope",
+          "Value": "Policy"
+        }
+      ]
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:06:27.680638",
+      "Value": 0.0009186267852783203,
+      "Unit": "Seconds",
+      "Dimensions": [
+        {
+          "Name": "Policy",
+          "Value": "detect-public-admin-ports"
+        },
+        {
+          "Name": "ResType",
+          "Value": "aws.security-group"
+        },
+        {
+          "Name": "Scope",
+          "Value": "Policy"
+        }
+      ]
+    }
+  ]
+}

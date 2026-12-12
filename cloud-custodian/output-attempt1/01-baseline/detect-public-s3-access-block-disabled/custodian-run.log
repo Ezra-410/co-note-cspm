@@ -1,0 +1,1 @@
+2026-11-19 08:55:34,263 - custodian.policy - INFO - policy:detect-public-s3-access-block-disabled resource:aws.s3 region:eu-west-1 count:0 time:14.67

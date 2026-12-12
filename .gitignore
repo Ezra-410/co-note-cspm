@@ -40,3 +40,9 @@ terraform.rc
 .terraform/
 *.tfvars
 registers.bak-*/
+lab5/siem/.env
+*.bak
+registers.bak-*
+.env
+*.pem
+*kubeconfig*

@@ -86,8 +86,8 @@ data "aws_iam_policy_document" "conote_developer" {
   }
 
   statement {
-    sid    = "ExplicitDenyProdAndAuditBuckets"
-    effect = "Deny"
+    sid     = "ExplicitDenyProdAndAuditBuckets"
+    effect  = "Deny"
     actions = ["s3:*", "ec2:TerminateInstances", "rds:DeleteDBInstance"]
     resources = [
       "arn:aws:s3:::conote-cloudtrail-${local.acct}",
@@ -147,9 +147,9 @@ resource "aws_iam_role" "prod_deploy" {
 
 data "aws_iam_policy_document" "prod_deploy_perms" {
   statement {
-    sid       = "DeployProductionArtifactsOnly"
-    effect    = "Allow"
-    actions   = ["s3:PutObject", "s3:GetObject", "ssm:SendCommand"]
+    sid     = "DeployProductionArtifactsOnly"
+    effect  = "Allow"
+    actions = ["s3:PutObject", "s3:GetObject", "ssm:SendCommand"]
     resources = [
       "arn:aws:s3:::conote-uploads-${local.acct}/*",
       "arn:aws:ec2:${var.region}:${local.acct}:instance/*"

@@ -1,0 +1,10 @@
+[
+  {
+    "Path": "/",
+    "UserName": "conote-security-audit",
+    "UserId": "AIDARLPXLULUK3JR7NZNM",
+    "Arn": "arn:aws:iam::093397426920:user/conote-security-audit",
+    "CreateDate": "2026-11-18T01:48:01+00:00",
+    "MFADevices": []
+  }
+]

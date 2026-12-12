@@ -1,0 +1,44 @@
+# Co-note auto-monitor (hardened): same health check, Restricted profile.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: auto-monitor
+  namespace: conote
+automountServiceAccountToken: false
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: auto-monitor
+  namespace: conote
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels: { app: auto-monitor }
+        spec:
+          serviceAccountName: auto-monitor
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+          - name: healthcheck
+            image: busybox:1.36
+            command: ["sh", "-c", "wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'"]
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests: { cpu: 10m, memory: 16Mi }
+              limits:   { cpu: 50m, memory: 32Mi }

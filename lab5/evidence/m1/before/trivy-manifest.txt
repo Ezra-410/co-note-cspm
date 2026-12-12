@@ -1,0 +1,479 @@
+
+Report Summary
+
+┌─────────────────────────────┬────────────┬───────────────────┐
+│           Target            │    Type    │ Misconfigurations │
+├─────────────────────────────┼────────────┼───────────────────┤
+│ 00-insecure-conote-app.yaml │ kubernetes │        23         │
+└─────────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+00-insecure-conote-app.yaml (kubernetes)
+========================================
+Tests: 105 (SUCCESSES: 82, FAILURES: 23)
+Failures: 23 (LOW: 12, MEDIUM: 6, HIGH: 5, CRITICAL: 0)
+
+KSV-0001 (MEDIUM): Container 'conote' of Deployment 'conote-app' should set 'securityContext.allowPrivilegeEscalation' to false
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'conote' of Deployment 'conote-app' should add 'ALL' to 'securityContext.capabilities.drop'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'conote' of 'deployment' 'conote-app' in 'default' namespace should set securityContext.capabilities.drop
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0009 (HIGH): Deployment 'conote-app' should not set 'spec.template.spec.hostNetwork' to true
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Sharing the host’s network namespace permits processes in the pod to communicate with processes bound to the host’s loopback adapter.
+
+See https://avd.aquasec.com/misconfig/ksv-0009
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:25-50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  25 ┌ spec:
+  26 │   replicas: 2
+  27 │   selector:
+  28 │     matchLabels: { app: conote-app }
+  29 │   template:
+  30 │     metadata:
+  31 │       labels: { app: conote-app }
+  32 │     spec:
+  33 └       serviceAccountName: default           # (!) bound to cluster-admin
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'conote' of Deployment 'conote-app' should set 'resources.limits.cpu'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0012 (MEDIUM): Container 'conote' of Deployment 'conote-app' should set 'securityContext.runAsNonRoot' to true
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the running image to run as a non-root user to ensure least privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0012
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0013 (MEDIUM): Container 'conote' of Deployment 'conote-app' should specify an image tag
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'conote' of Deployment 'conote-app' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0015 (LOW): Container 'conote' of Deployment 'conote-app' should set 'resources.requests.cpu'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0015
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0016 (LOW): Container 'conote' of Deployment 'conote-app' should set 'resources.requests.memory'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0016
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0017 (HIGH): Container 'conote' of Deployment 'conote-app' should set 'securityContext.privileged' to false
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Privileged containers share namespaces with the host system and do not offer any security. They should be used exclusively for system containers that require high privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0017
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0018 (LOW): Container 'conote' of Deployment 'conote-app' should set 'resources.limits.memory'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing memory limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0018
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0020 (LOW): Container 'conote' of Deployment 'conote-app' should set 'securityContext.runAsUser' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'conote' of Deployment 'conote-app' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0023 (MEDIUM): Deployment 'conote-app' should not set 'spec.template.volumes.hostPath'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+According to pod security standard 'HostPath Volumes', HostPath volumes must be forbidden.
+
+See https://avd.aquasec.com/misconfig/ksv-0023
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:25-50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  25 ┌ spec:
+  26 │   replicas: 2
+  27 │   selector:
+  28 │     matchLabels: { app: conote-app }
+  29 │   template:
+  30 │     metadata:
+  31 │       labels: { app: conote-app }
+  32 │     spec:
+  33 └       serviceAccountName: default           # (!) bound to cluster-admin
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "conote" of deployment "conote-app" in "default" namespace should specify a seccomp profile
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0105 (LOW): securityContext.runAsUser should be set to a value greater than 0
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Containers should be forbidden from running with a root UID.
+
+See https://avd.aquasec.com/misconfig/ksv-0105
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:38-40
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  38 ┌         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 └           runAsUser: 0                      # (!) root
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:36-46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  36 ┌       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 │           runAsUser: 0                      # (!) root
+  41 │         env:
+  42 │         - name: DB_PASSWORD
+  43 │           value: "P@ssw0rd-conote"           # (!) secret in plain text
+  44 └         volumeMounts:
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0110 (LOW): deployment conote-app in default namespace should set metadata.namespace to a non-default namespace
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Checks whether a workload is running in the default namespace.
+
+See https://avd.aquasec.com/misconfig/ksv-0110
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:22-24
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  22 ┌ metadata:
+  23 │   name: conote-app
+  24 └   namespace: default                        # (!) default namespace, no PSA labels
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0111 (MEDIUM): ClusterRoleBinding 'conote-default-cluster-admin' should not bind to roles ["cluster-admin", "admin", "edit"]
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Either cluster-admin or those granted powerful permissions.
+
+See https://avd.aquasec.com/misconfig/ksv-0111
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:9-10
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌ metadata:
+  10 └   name: conote-default-cluster-admin        # (!) default SA bound to cluster-admin
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment conote-app in default namespace is using the default security context, which allows root privileges
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:32-50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  32 ┌     spec:
+  33 │       serviceAccountName: default           # (!) bound to cluster-admin
+  34 │       hostNetwork: true                     # (!) shares the node's network
+  35 │       containers:
+  36 │       - name: conote
+  37 │         image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:latest   # (!) mutable tag
+  38 │         securityContext:
+  39 │           privileged: true                  # (!) full access to the host kernel/devices
+  40 └           runAsUser: 0                      # (!) root
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0121 (HIGH): deployment conote-app in default namespace shouldn't have volumes set to {"/"}
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+HostPath present many security risks and as a security practice it is better to avoid critical host paths mounts.
+
+See https://avd.aquasec.com/misconfig/ksv-0121
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 00-insecure-conote-app.yaml:25-50
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  25 ┌ spec:
+  26 │   replicas: 2
+  27 │   selector:
+  28 │     matchLabels: { app: conote-app }
+  29 │   template:
+  30 │     metadata:
+  31 │       labels: { app: conote-app }
+  32 │     spec:
+  33 └       serviceAccountName: default           # (!) bound to cluster-admin
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+

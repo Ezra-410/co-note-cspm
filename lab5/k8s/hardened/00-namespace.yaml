@@ -1,0 +1,13 @@
+# Dedicated namespace for Co-note with Pod Security Admission = Restricted
+# (built-in admission control) and the Co-note guardrail label used by the
+# ValidatingAdmissionPolicy binding.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: conote
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
+    conote.io/guardrails: enforced

@@ -1,0 +1,3 @@
+Alerts per rule (all namespaces, Falco default rules included):
+      2  [Notice] Unexpected process in Co-note app container
+      1  [Error] Write below binary or config dir in Co-note container

@@ -1,0 +1,83 @@
+{
+  "policy": {
+    "name": "aws-iam-user-old-access-keys",
+    "resource": "aws.iam-user",
+    "description": "Active access key older than 90 days. NIST IA-5(1), CIS 1.14.",
+    "filters": [
+      {
+        "type": "access-key",
+        "key": "Status",
+        "value": "Active"
+      },
+      {
+        "type": "access-key",
+        "match-operator": "and",
+        "key": "CreateDate",
+        "value_type": "age",
+        "value": 90,
+        "op": "greater-than"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "15e26c56-5c4d-4298-a2d7-a429c89348f4",
+    "start": 1795074952.422385,
+    "end_time": 1795074955.8103354,
+    "duration": 3.3879504203796387
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "iam.ListAccessKeys": 2
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:55:55.809892",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:55:55.809918",
+      "Value": 3.3816239833831787,
+      "Unit": "Seconds"
+    }
+  ]
+}

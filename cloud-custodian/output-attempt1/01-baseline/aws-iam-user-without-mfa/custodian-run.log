@@ -1,0 +1,1 @@
+2026-11-19 08:55:52,415 - custodian.policy - INFO - policy:aws-iam-user-without-mfa resource:aws.iam-user region:eu-west-1 count:1 time:9.59

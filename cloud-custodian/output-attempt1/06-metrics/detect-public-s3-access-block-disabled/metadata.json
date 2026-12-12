@@ -1,0 +1,98 @@
+{
+  "policy": {
+    "name": "detect-public-s3-access-block-disabled",
+    "resource": "aws.s3",
+    "description": "Identify S3 buckets without all four public access blocking controls enabled. NIST SP 800-53 AC-3 / AC-21 - CIS AWS 2.1.4\n",
+    "filters": [
+      {
+        "type": "check-public-block"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "589af01f-0561-47d3-8175-55cefbd3e4ab",
+    "start": 1795075582.3713832,
+    "end_time": 1795075585.909417,
+    "duration": 3.5380337238311768
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": "aws",
+    "metrics": null,
+    "output_dir": "output/06-metrics",
+    "cache_period": 15,
+    "dryrun": false,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "s3.GetPublicAccessBlock": 4
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:06:25.909113",
+      "Value": 0,
+      "Unit": "Count",
+      "Dimensions": [
+        {
+          "Name": "Policy",
+          "Value": "detect-public-s3-access-block-disabled"
+        },
+        {
+          "Name": "ResType",
+          "Value": "aws.s3"
+        },
+        {
+          "Name": "Scope",
+          "Value": "Policy"
+        }
+      ]
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:06:25.909131",
+      "Value": 3.5365865230560303,
+      "Unit": "Seconds",
+      "Dimensions": [
+        {
+          "Name": "Policy",
+          "Value": "detect-public-s3-access-block-disabled"
+        },
+        {
+          "Name": "ResType",
+          "Value": "aws.s3"
+        },
+        {
+          "Name": "Scope",
+          "Value": "Policy"
+        }
+      ]
+    }
+  ]
+}

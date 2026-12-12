@@ -1,15 +1,17 @@
 # =============================================================================
-# Prowler mutelist = ACCEPTED risks only (registers/exceptions.csv).
-# Muted findings are still reported (status "MUTED" in data/prowler_findings.csv)
-# but are excluded from the CriticalFindings/HighFindings alarms -> the alarms
-# only fire for risks nobody has decided on (alert-fatigue control).
-# Every entry must reference an exception with an owner and an expiry date.
-# Review this file whenever an exception expires (all: 2026-12-31).
+# Prowler mutelist = ACCEPTED risks and N/A checks only (registers/exceptions.csv).
+# Muted findings are still reported (status "MUTED") but excluded from the
+# CriticalFindings/HighFindings alarms (alert-fatigue control).
+# Every entry references an exception (EXC-*) or an N/A finding (F-*).
+# Updated 2026-12-05 after CIS hardening: EXC-L01 and EXC-L02 closed and removed;
+# s3_bucket_kms_encryption narrowed to the access-logs bucket only.
+# Review whenever an exception expires (all: 2026-12-31).
 # =============================================================================
 Mutelist:
   Accounts:
     "093397426920":
       Checks:
+        # ---- Identity ----
         "iam_root_hardware_mfa_enabled":
           Regions: ["*"]
           Resources: ["*"]
@@ -17,27 +19,73 @@ Mutelist:
         "iam_user_hardware_mfa_enabled":
           Regions: ["*"]
           Resources: ["*"]
-          Description: "EXC-L03 virtual MFA; auditor has no console (F-14)"
-        "s3_account_level_public_access_blocks":
+          Description: "EXC-L03 virtual MFA on all human/console identities (F-14)"
+        "iam_role_administratoraccess_policy":
+          Regions: ["*"]
+          Resources: ["conote-admin"]
+          Description: "EXC-L07 break-glass admin role: MFA-only assume, 1h sessions"
+        "iam_aws_attached_policy_no_administrative_privileges":
+          Regions: ["*"]
+          Resources: ["AdministratorAccess"]
+          Description: "EXC-L07 attached only to the break-glass conote-admin role"
+        "iam_user_with_temporary_credentials":
+          Regions: ["*"]
+          Resources: ["user/Ezra", "user/conote-security-audit"]
+          Description: "EXC-L08 CLI keys: Ezra can only assume roles with MFA; auditor read-only"
+        "iam_role_cross_service_confused_deputy_prevention":
+          Regions: ["*"]
+          Resources: ["conote-app-host"]
+          Description: "EXC-L09 EC2 instance role, SSM core only; untested condition change deferred"
+        "iam_check_saml_providers_sts":
           Regions: ["*"]
           Resources: ["*"]
-          Description: "EXC-L01 off until the final drift challenge is done (F-05)"
+          Description: "N/A - no external IdP in a single lab account (F-15)"
+        # ---- Network ----
         "ec2_securitygroup_allow_ingress_from_internet_to_any_port":
           Regions: ["eu-west-1"]
           Resources: ["sg-00e3f54ad1dd35ad6"]
-          Description: "EXC-L04 conote-web-sg 80/443 intended public web (F-09)"
+          Description: "EXC-L04 conote-web-sg intended public web (F-09)"
         "ec2_instance_internet_facing_with_instance_profile":
           Regions: ["eu-west-1"]
           Resources: ["i-0698cc38aeeaa6d1d"]
-          Description: "EXC-L05 no ALB in the lab; role = SSM core only (F-10)"
-        "sns_topics_kms_encryption_at_rest_enabled":
+          Description: "EXC-L05 role = SSM core only (F-10)"
+        "ec2_securitygroup_not_used":
           Regions: ["eu-west-1"]
-          Resources: ["CoNote-CSPM-Alerts"]
-          Description: "EXC-L02 EventBridge/CloudWatch publishing (F-12)"
+          Resources: ["sg-086275860cdff203e"]
+          Description: "EXC-L13 conote-db-sg idle while RDS is destroyed to save credits"
+        "networkfirewall_in_all_vpc":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L11 cost; SG + NACL + WAF layers in place"
+        "vpc_endpoint_for_ec2_enabled":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L11 interface endpoint cost; instance uses SSM"
+        "vpc_different_regions":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L11 single-region lab design (D2)"
+        "vpc_subnet_different_az":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "D2 single-AZ lab design (F-24)"
+        "vpc_subnet_separate_private_public":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "D2 lab design (F-24)"
+        # ---- Storage ----
         "s3_bucket_kms_encryption":
           Regions: ["*"]
+          Resources: ["conote-access-logs-.*"]
+          Description: "EXC-L15 S3 server access logging requires SSE-S3 on the target bucket"
+        "s3_bucket_server_access_logging_enabled":
+          Regions: ["*"]
+          Resources: ["conote-access-logs-.*"]
+          Description: "EXC-L15 a log bucket cannot log to itself"
+        "s3_bucket_cross_region_replication":
+          Regions: ["*"]
           Resources: ["conote-.*"]
-          Description: "EXC-L06 SSE-S3 sufficient for lab data (F-22)"
+          Description: "EXC-L15 cost; versioning + lifecycle + AWS Backup"
         "s3_bucket_no_mfa_delete":
           Regions: ["*"]
           Resources: ["conote-.*"]
@@ -50,7 +98,33 @@ Mutelist:
           Regions: ["*"]
           Resources: ["conote-.*"]
           Description: "EXC-L06 object lock only at bucket creation (F-22)"
+        # ---- Monitoring / resilience ----
+        "config_recorder_all_regions_enabled":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L10 cost; CloudTrail + 15 CIS alarms + Prowler/Custodian scans"
+        "ec2_instance_detailed_monitoring_enabled":
+          Regions: ["eu-west-1"]
+          Resources: ["i-0698cc38aeeaa6d1d"]
+          Description: "EXC-L14 cost; basic monitoring + alarms"
+        "dlm_ebs_snapshot_lifecycle_policy_exists":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L14 EBS snapshots handled by AWS Backup plan conote-daily-ebs"
+        "ssmincidents_enabled_with_plans":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L12 cost; SNS alerting + documented runbooks"
+        "trustedadvisor_premium_support_plan_subscribed":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "EXC-L12 Business support plan cost"
+        # ---- Not applicable ----
         "bedrock_*":
+          Regions: ["*"]
+          Resources: ["*"]
+          Description: "N/A - no AI services used (F-25)"
+        "iam_role_access_not_stale_to_bedrock":
           Regions: ["*"]
           Resources: ["*"]
           Description: "N/A - no AI services used (F-25)"
@@ -58,15 +132,15 @@ Mutelist:
           Regions: ["*"]
           Resources: ["*"]
           Description: "N/A - no AI services used (F-25)"
-        "organizations_*":
+        "^organizations_.*":
           Regions: ["*"]
           Resources: ["*"]
           Description: "N/A - single Free-plan account, no Organization (F-15)"
-        "vpc_subnet_different_az":
+        "config_delegated_admin_and_org_aggregator_all_regions":
           Regions: ["*"]
           Resources: ["*"]
-          Description: "D2 single-AZ lab design (F-24)"
-        "vpc_subnet_separate_private_public":
+          Description: "N/A - needs an Organization (F-15)"
+        "fms_policy_compliant":
           Regions: ["*"]
           Resources: ["*"]
-          Description: "D2 lab design (F-24)"
+          Description: "N/A - Firewall Manager needs an Organization (F-15)"

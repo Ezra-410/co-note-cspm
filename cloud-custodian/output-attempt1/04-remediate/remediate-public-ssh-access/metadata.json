@@ -1,0 +1,99 @@
+{
+  "policy": {
+    "name": "remediate-public-ssh-access",
+    "resource": "aws.security-group",
+    "description": "Remove SSH ingress rules that allow access from the public internet.\n",
+    "filters": [
+      {
+        "tag:Project": "co-note"
+      },
+      {
+        "or": [
+          {
+            "type": "ingress",
+            "IpProtocol": "tcp",
+            "Ports": [
+              22
+            ],
+            "Cidr": {
+              "value": "0.0.0.0/0",
+              "key": "CidrIp"
+            }
+          },
+          {
+            "type": "ingress",
+            "IpProtocol": "tcp",
+            "Ports": [
+              22
+            ],
+            "CidrV6": {
+              "value": "::/0"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "remove-permissions",
+        "ingress": "matched"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "6f2757b6-1c41-4aa4-b088-0d6b83799927",
+    "start": 1795075470.2386906,
+    "end_time": 1795075470.2803266,
+    "duration": 0.041635990142822266
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/04-remediate",
+    "cache_period": 15,
+    "dryrun": false,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/remediate-public-ssh.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T09:04:30.280021",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T09:04:30.280044",
+      "Value": 0.0019648075103759766,
+      "Unit": "Seconds"
+    }
+  ]
+}

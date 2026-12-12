@@ -1,0 +1,74 @@
+{
+  "policy": {
+    "name": "aws-s3-versioning-disabled",
+    "resource": "aws.s3",
+    "description": "Versioning off = no recovery from deletion/ransomware. NIST CP-9.",
+    "filters": [
+      {
+        "type": "value",
+        "key": "Versioning.Status",
+        "value": "Enabled",
+        "op": "ne"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "1f602445-76f1-4310-8442-0e5cc1c01718",
+    "start": 1795074942.8246725,
+    "end_time": 1795074942.8282018,
+    "duration": 0.0035293102264404297
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:55:42.827998",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:55:42.828009",
+      "Value": 0.001476287841796875,
+      "Unit": "Seconds"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Alerts per rule (all namespaces, Falco default rules included):
+      8  [Warning] Shell in Co-note container (ORIGINAL colleague rule)
+
+Where the ORIGINAL colleague rule fired (namespace | pod | command):
+      1  conote | auto-monitor-29949790-d8zkh | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949791-qh4pl | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949792-9cc8t | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949793-gpsh8 | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949794-qs9hv | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949795-gx7pg | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949796-wh25q | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949797-p9f7b | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'

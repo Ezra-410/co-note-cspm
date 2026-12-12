@@ -1,0 +1,1 @@
+2026-11-19 08:56:15,610 - custodian.policy - INFO - policy:aws-sg-admin-ports-open-to-internet resource:aws.security-group region:eu-west-1 count:0 time:0.01

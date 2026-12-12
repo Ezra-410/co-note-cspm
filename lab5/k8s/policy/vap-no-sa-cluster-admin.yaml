@@ -1,0 +1,26 @@
+# Rejects any ClusterRoleBinding that gives cluster-admin/admin/edit to a
+# service account of the Co-note namespaces (the default -> cluster-admin
+# binding of Practical Challenge 1).
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: conote-no-sa-cluster-admin
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["rbac.authorization.k8s.io"]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["clusterrolebindings"]
+  validations:
+  - expression: "!(object.roleRef.name in ['cluster-admin', 'admin', 'edit'] && has(object.subjects) && object.subjects.exists(s, s.kind == 'ServiceAccount' && has(s.namespace) && s.namespace in ['default', 'conote']))"
+    message: "service accounts of Co-note namespaces must never be bound to cluster-admin/admin/edit (CN-8)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: conote-no-sa-cluster-admin
+spec:
+  policyName: conote-no-sa-cluster-admin
+  validationActions: ["Deny"]

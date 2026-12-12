@@ -1,0 +1,74 @@
+name: conote-siem
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    environment:
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+      - xpack.license.self_generated.type=basic
+      - xpack.ml.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "127.0.0.1:9200:9200"   # reachable only from this PC
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:$${ELASTIC_PASSWORD} http://localhost:9200/_cluster/health | grep -q cluster_name"]
+      interval: 10s
+      retries: 30
+      start_period: 900s
+
+  setup:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    environment:
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - KIBANA_PASSWORD=${KIBANA_PASSWORD}
+    volumes:
+      - ./setup.sh:/setup.sh:ro
+    command: ["bash", "/setup.sh"]
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD}
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=${ENC_KEY}
+      - XPACK_SECURITY_ENCRYPTIONKEY=${ENC_KEY}
+      - XPACK_REPORTING_ENCRYPTIONKEY=${ENC_KEY}
+    ports:
+      - "127.0.0.1:5601:5601"
+    mem_limit: 1536m
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  # Pulls the Co-note security logs from CloudWatch with the READ-ONLY
+  # identity conote-siem-reader and ships them to Elasticsearch as the
+  # write-only user filebeat_conote.
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:${STACK_VERSION}
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]
+    environment:
+      - SIEM_AWS_ACCESS_KEY_ID=${SIEM_AWS_ACCESS_KEY_ID}
+      - SIEM_AWS_SECRET_ACCESS_KEY=${SIEM_AWS_SECRET_ACCESS_KEY}
+      - FILEBEAT_PASSWORD=${FILEBEAT_PASSWORD}
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - fbdata:/usr/share/filebeat/data
+    mem_limit: 512m
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+volumes:
+  esdata:
+  fbdata:

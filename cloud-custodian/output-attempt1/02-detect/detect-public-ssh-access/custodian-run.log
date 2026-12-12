@@ -1,0 +1,1 @@
+2026-11-19 09:01:42,695 - custodian.policy - INFO - policy:detect-public-ssh-access resource:aws.security-group region:eu-west-1 count:0 time:0.00

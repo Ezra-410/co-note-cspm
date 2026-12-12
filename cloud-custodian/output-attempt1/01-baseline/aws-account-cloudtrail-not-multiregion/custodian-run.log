@@ -1,0 +1,1 @@
+2026-11-19 08:56:12,145 - custodian.policy - INFO - policy:aws-account-cloudtrail-not-multiregion resource:aws.account region:eu-west-1 count:0 time:10.94

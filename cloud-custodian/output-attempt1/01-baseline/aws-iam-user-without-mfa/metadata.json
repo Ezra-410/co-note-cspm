@@ -1,0 +1,77 @@
+{
+  "policy": {
+    "name": "aws-iam-user-without-mfa",
+    "resource": "aws.iam-user",
+    "description": "IAM user with no MFA device. NIST IA-2(1), CIS 1.10.",
+    "filters": [
+      {
+        "type": "mfa-device",
+        "value": "empty",
+        "key": "MFADevices"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "377dc12b-f175-4e81-972e-9ac88041aff3",
+    "start": 1795074942.8299417,
+    "end_time": 1795074952.4165268,
+    "duration": 9.58658504486084
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "iam.ListUsers": 1,
+    "iam.GetUser": 2,
+    "iam.ListMFADevices": 2
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:55:52.415882",
+      "Value": 1,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:55:52.415908",
+      "Value": 9.58503270149231,
+      "Unit": "Seconds"
+    }
+  ]
+}

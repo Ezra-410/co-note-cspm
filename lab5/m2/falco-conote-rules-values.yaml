@@ -1,0 +1,155 @@
+customRules:
+  conote-baseline.yaml: null
+  conote-rules.yaml: |-
+    # =====================================================================
+    # Co-note custom Falco rules - CYB 319 Lab 5, Milestone 2
+    # Derived from the baseline recorded 2026-12-11 10:25-10:44 UTC:
+    #  - app container "conote": starts NO processes, makes NO outbound
+    #    connections, only accepts TCP 8080
+    #  - CronJob container "healthcheck": runs exactly
+    #    sh -c wget ... /health (uid 65534) -> DNS 172.20.0.10:53 and
+    #    conote-app ClusterIP 172.20.236.217:8080
+    # =====================================================================
+    - list: conote_namespaces
+      items: [conote]
+
+    - list: conote_shell_binaries
+      items: [bash, sh, ash, dash, zsh, ksh, csh, tcsh, fish, busybox]
+
+    - list: conote_sensitive_files
+      items: [/etc/shadow, /etc/gshadow, /etc/sudoers, /root/.ssh/authorized_keys,
+              /root/.aws/credentials, /root/.kube/config]
+
+    - list: conote_secret_dirs
+      items: [/var/run/secrets, /run/secrets, /root/.ssh, /root/.aws]
+
+    - list: conote_protected_dirs
+      items: [/bin, /sbin, /usr/bin, /usr/sbin, /usr/local/bin, /usr/local/sbin,
+              /lib, /usr/lib, /usr/local/lib, /etc]
+
+    # Co-note workload = container in a Co-note namespace. runc:[...] is the
+    # container runtime preparing the container (tuning: 5,900 baseline events).
+    - macro: conote_workload
+      condition: (container and k8s.ns.name in (conote_namespaces) and not proc.name startswith "runc:")
+
+    # Attempts, not only successes: with readOnlyRootFilesystem and a non-root
+    # user, most attacks FAIL - we still want to see them (evt.res shows why).
+    - macro: conote_open_read_attempt
+      condition: (evt.type in (open, openat, openat2) and evt.is_open_read = true)
+
+    - macro: conote_open_write_attempt
+      condition: (evt.type in (open, openat, openat2) and evt.is_open_write = true)
+
+    - macro: conote_sensitive_target
+      condition: >
+        (fd.name in (conote_sensitive_files) or evt.rawarg.name in (conote_sensitive_files)
+         or fd.name glob "/proc/*/environ" or evt.rawarg.name glob "/proc/*/environ"
+         or fd.name pmatch (conote_secret_dirs) or evt.rawarg.name pmatch (conote_secret_dirs))
+
+    # ---------------------------------------------------------------------
+    # R1 - FIXED version of the colleague's rule (Practical Challenge 2)
+    # ---------------------------------------------------------------------
+    - rule: Shell in Co-note container
+      desc: >
+        A shell started inside a Co-note workload. The app container never starts
+        a process in normal use, so a shell means kubectl exec or code execution.
+        The auto-monitor health check is excepted by its exact command line,
+        container name and uid only, so an attacker's shell is still caught.
+      condition: spawned_process and conote_workload and proc.name in (conote_shell_binaries)
+      exceptions:
+        - name: auto_monitor_healthcheck
+          fields: [container.name, proc.cmdline, user.uid]
+          values:
+            - [healthcheck, "sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'", "65534"]
+      output: >
+        Shell started in Co-note container (shell=%proc.name cmd=%proc.cmdline
+        parent=%proc.pname pcmd=%proc.pcmdline user=%user.name uid=%user.uid tty=%proc.tty
+        container=%container.name container_id=%container.id
+        image=%container.image.repository:%container.image.tag pod=%k8s.pod.name ns=%k8s.ns.name)
+      priority: WARNING
+      tags: [conote, container, shell, mitre_execution, T1059.004, T1609]
+
+    # ---------------------------------------------------------------------
+    # R2 - Sensitive file read (credential access)
+    # ---------------------------------------------------------------------
+    - rule: Sensitive file read in Co-note container
+      desc: >
+        A Co-note workload tried to read a credential file: shadow/sudoers, SSH or
+        cloud keys, a mounted Kubernetes secret/token, or another process's
+        environment (/proc/*/environ holds DB_PASSWORD). Failed attempts included.
+      condition: conote_workload and conote_open_read_attempt and conote_sensitive_target
+      output: >
+        Sensitive file read attempt in Co-note container (file=%fd.name path_arg=%evt.rawarg.name
+        result=%evt.res proc=%proc.name cmd=%proc.cmdline parent=%proc.pname
+        user=%user.name uid=%user.uid container=%container.name container_id=%container.id
+        image=%container.image.repository:%container.image.tag pod=%k8s.pod.name ns=%k8s.ns.name)
+      priority: CRITICAL
+      tags: [conote, container, filesystem, mitre_credential_access, T1552.001, T1003.008]
+
+    # ---------------------------------------------------------------------
+    # R3 - Unexpected outbound connection (C2 / exfiltration)
+    # ---------------------------------------------------------------------
+    - rule: Unexpected outbound connection from Co-note
+      desc: >
+        A Co-note workload opened a network connection that is not in the baseline.
+        The app itself never connects out; the health check may only reach cluster
+        DNS (53) and the conote-app Service (8080). Loopback is ignored.
+      condition: >
+        evt.type = connect and fd.l4proto in (tcp, udp) and conote_workload
+        and not fd.snet in ("127.0.0.0/8")
+      exceptions:
+        - name: healthcheck_destinations
+          fields: [container.name, proc.name, fd.sip, fd.sport]
+          values:
+            - [healthcheck, wget, "172.20.0.10", "53"]
+            - [healthcheck, wget, "172.20.236.217", "8080"]
+      output: >
+        Unexpected outbound connection from Co-note (dest=%fd.sip:%fd.sport proto=%fd.l4proto
+        connection=%fd.name result=%evt.res proc=%proc.name cmd=%proc.cmdline parent=%proc.pname
+        user=%user.name uid=%user.uid container=%container.name container_id=%container.id
+        image=%container.image.repository:%container.image.tag pod=%k8s.pod.name ns=%k8s.ns.name)
+      priority: ERROR
+      tags: [conote, container, network, mitre_command_and_control, T1071, T1041]
+
+    # ---------------------------------------------------------------------
+    # R4 - Write below a binary or configuration directory (persistence)
+    # ---------------------------------------------------------------------
+    - rule: Write below binary or config dir in Co-note container
+      desc: >
+        A Co-note workload tried to create or modify a file in a system binary,
+        library or configuration directory. The baseline shows no writes there;
+        the root filesystem is read-only, so attempts usually fail (EROFS).
+      condition: >
+        conote_workload and conote_open_write_attempt
+        and (fd.name pmatch (conote_protected_dirs) or evt.rawarg.name pmatch (conote_protected_dirs))
+      output: >
+        Write attempt below binary/config dir in Co-note container (file=%fd.name
+        path_arg=%evt.rawarg.name result=%evt.res proc=%proc.name cmd=%proc.cmdline
+        parent=%proc.pname user=%user.name uid=%user.uid container=%container.name
+        container_id=%container.id image=%container.image.repository:%container.image.tag
+        pod=%k8s.pod.name ns=%k8s.ns.name)
+      priority: ERROR
+      tags: [conote, container, filesystem, mitre_persistence, T1554]
+
+    # ---------------------------------------------------------------------
+    # R5 - Baseline drift: any non-shell process in the app container
+    # ---------------------------------------------------------------------
+    - rule: Unexpected process in Co-note app container
+      desc: >
+        The Co-note app container (python only) started any new process. Shells are
+        reported by R1; this catches tools such as curl, cat, apt, nc or python -c.
+      condition: >
+        spawned_process and conote_workload and container.name = conote
+        and not proc.name in (conote_shell_binaries)
+      exceptions:
+        - name: runc_exec_bootstrap
+          fields: [proc.pname, proc.exepath]
+          values:
+            - [runc, /runc]
+      output: >
+        Unexpected process in Co-note app container (proc=%proc.name cmd=%proc.cmdline
+        exe=%proc.exepath parent=%proc.pname pcmd=%proc.pcmdline user=%user.name uid=%user.uid
+        container=%container.name container_id=%container.id
+        image=%container.image.repository:%container.image.tag pod=%k8s.pod.name ns=%k8s.ns.name)
+      priority: NOTICE
+      tags: [conote, container, process, mitre_execution, T1059]

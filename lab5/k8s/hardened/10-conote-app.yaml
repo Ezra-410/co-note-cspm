@@ -1,0 +1,76 @@
+# =====================================================================
+# CYB 319 Lab 05 - HARDENED Co-note workload (Practical Challenge 1)
+# Meets the Pod Security "Restricted" profile.
+# Secret DB_PASSWORD is NOT in this file: it is created out-of-band
+#   kubectl create secret generic conote-db -n conote --from-literal=DB_PASSWORD=...
+# =====================================================================
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: conote-app
+  namespace: conote
+automountServiceAccountToken: false     # the app never calls the Kubernetes API
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: conote-app
+  namespace: conote
+  labels: { app: conote-app }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: conote-app }
+  template:
+    metadata:
+      labels: { app: conote-app }
+    spec:
+      serviceAccountName: conote-app      # dedicated SA, no RBAC bindings
+      automountServiceAccountToken: false
+      hostNetwork: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+      - name: conote
+        image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:1.0.1   # fixed, immutable tag
+        imagePullPolicy: IfNotPresent
+        ports:
+        - { name: http, containerPort: 8080 }
+        securityContext:
+          privileged: false
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: { drop: ["ALL"] }
+        env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef: { name: conote-db, key: DB_PASSWORD }
+        resources:
+          requests: { cpu: 50m, memory: 64Mi }
+          limits:   { cpu: 250m, memory: 128Mi }
+        readinessProbe:
+          httpGet: { path: /health, port: http }
+          periodSeconds: 10
+        livenessProbe:
+          httpGet: { path: /health, port: http }
+          initialDelaySeconds: 5
+          periodSeconds: 20
+        volumeMounts:
+        - { name: tmp, mountPath: /tmp }
+      volumes:
+      - name: tmp
+        emptyDir: { sizeLimit: 16Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: conote-app
+  namespace: conote
+spec:
+  selector: { app: conote-app }
+  ports:
+  - { name: http, port: 8080, targetPort: http }

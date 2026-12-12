@@ -1,0 +1,76 @@
+{
+  "policy": {
+    "name": "aws-ec2-public-ip-not-tagged-public",
+    "resource": "aws.ec2",
+    "description": "Instance has a public IP but is not declared as intentionally public (tag Exposure=public-intended missing). NIST SC-7, CM-8.\n",
+    "filters": [
+      {
+        "type": "value",
+        "key": "PublicIpAddress",
+        "value": "present"
+      },
+      {
+        "tag:Exposure": "absent"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "b359575c-3f9e-47ba-9835-f69382b7e379",
+    "start": 1795074982.0164704,
+    "end_time": 1795074982.0185544,
+    "duration": 0.002084016799926758
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:22.018340",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:22.018354",
+      "Value": 0.0012176036834716797,
+      "Unit": "Seconds"
+    }
+  ]
+}

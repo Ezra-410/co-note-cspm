@@ -1,0 +1,121 @@
+
+================ [A] KSPM - workload manifest scan (Trivy) ================
+
+Report Summary
+
+┌──────────────────────┬────────────┬───────────────────┐
+│        Target        │    Type    │ Misconfigurations │
+├──────────────────────┼────────────┼───────────────────┤
+│ 00-namespace.yaml    │ kubernetes │         0         │
+├──────────────────────┼────────────┼───────────────────┤
+│ 10-conote-app.yaml   │ kubernetes │         0         │
+├──────────────────────┼────────────┼───────────────────┤
+│ 20-auto-monitor.yaml │ kubernetes │         0         │
+└──────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+TRIVY MANIFEST FAILS: {} TOTAL: 0
+
+================ [B] KSPM - container image scan (Trivy) ================
+
+================ [C] KSPM - kube-bench on every node ================
+job.batch/kube-bench-ip-10-20-20-70 condition met
+job.batch/kube-bench-ip-10-20-21-152 condition met
+--- kube-bench-ip-10-20-20-70 ---
+[FAIL] 3.2.7 Ensure that the --eventRecordQPS argument is set to 0 or a level which ensures appropriate event capture (Automated)
+== Summary total ==
+12 checks PASS
+1 checks FAIL
+0 checks WARN
+0 checks INFO
+
+--- kube-bench-ip-10-20-21-152 ---
+[FAIL] 3.2.7 Ensure that the --eventRecordQPS argument is set to 0 or a level which ensures appropriate event capture (Automated)
+== Summary total ==
+12 checks PASS
+1 checks FAIL
+0 checks WARN
+0 checks INFO
+
+
+================ [D] KSPM - live cluster scan (Prowler Kubernetes) ================
+Overview Results:
+╭─────────────────────┬─────────────────────┬────────────────╮
+│ [31m16.41% (116) Failed[0m │ [32m81.61% (577) Passed[0m │ [38;5;208m0.0% (0) Muted[0m │
+╰─────────────────────┴─────────────────────┴────────────────╯
+
+
+================ [E] CSPM - AWS account (Prowler, CIS) - takes ~13 min ================
+Overview Results:
+╭─────────────────────┬─────────────────────┬───────────────────╮
+│ [31m22.14% (186) Failed[0m │ [32m76.55% (643) Passed[0m │ [38;5;208m20.6% (173) Muted[0m │
+╰─────────────────────┴─────────────────────┴───────────────────╯
+
+
+================ [F] Severity summary (unmuted FAIL) ================
+PROWLER AWS after: PASS 635 | FAIL 32 | score 95.2% | by severity {'medium': 13, 'high': 14, 'low': 5}
+   high     bedrockagentcore_payments_process_payment_role_separation    conote-admin
+   high     cloudwatch_log_group_data_protection_policy_configured       /aws/eks/conote-eks/cluster
+   high     ec2_ebs_volume_snapshots_exists                              vol-0afce1c089c37579c
+   high     ec2_ebs_volume_snapshots_exists                              vol-0a287ea365475d158
+   high     ec2_instance_internet_facing_with_instance_profile           i-0271e722a6ab663d5
+   high     ec2_instance_internet_facing_with_instance_profile           i-0327d86cc2e0a5255
+   high     ecr_repository_image_no_secrets                              conote/app:1.0.1@93faa38591e6
+   high     eks_cluster_deletion_protection_enabled                      conote-eks
+   high     iam_avoid_root_usage                                         <root_account>
+   high     iam_role_cross_service_confused_deputy_prevention            conote-eks-node-role
+   high     iam_user_with_temporary_credentials                          conote-security-audit
+   high     iam_user_with_temporary_credentials                          Ezra
+   high     vpc_subnet_no_public_ip_by_default                           subnet-0706ed58671e4326c
+   high     vpc_subnet_no_public_ip_by_default                           subnet-03f33dd6a3082c954
+   medium   account_maintain_different_contact_details_to_security_billing_and_operations 093397426920
+   medium   autoscaling_group_multiple_instance_types                    eks-conote-nodes-82d13204-2f50-0f8d-94f3-56daf42132b4
+   medium   cloudwatch_log_group_kms_encryption_enabled                  /aws/eks/conote-eks/cluster
+   medium   cloudwatch_log_group_retention_policy_specific_days_enabled  /aws/eks/conote-eks/cluster
+   medium   ec2_instance_managed_by_ssm                                  i-0271e722a6ab663d5
+   medium   ec2_instance_managed_by_ssm                                  i-0327d86cc2e0a5255
+   medium   ec2_instance_public_ip                                       i-0271e722a6ab663d5
+   medium   ec2_instance_public_ip                                       i-0327d86cc2e0a5255
+   medium   ecr_registry_enhanced_scanning_enabled                       093397426920
+   medium   ecr_registry_scan_images_on_push_enabled                     093397426920
+   medium   ecr_repositories_scan_vulnerabilities_in_latest_image        conote/app
+PROWLER K8S after: PASS 591 | FAIL 116 | score 83.6% | by severity {'medium': 44, 'high': 72}
+   high     core_minimize_containers_added_capabilities                  aws-node-h7vgs
+   high     core_minimize_containers_added_capabilities                  aws-node-hfjh7
+   high     core_minimize_containers_added_capabilities                  coredns-9948d464-6f5pv
+   high     core_minimize_containers_added_capabilities                  coredns-9948d464-7xm7j
+   high     core_minimize_containers_capabilities_assigned               aws-node-h7vgs
+   high     core_minimize_containers_capabilities_assigned               aws-node-hfjh7
+   high     core_minimize_containers_capabilities_assigned               coredns-9948d464-6f5pv
+   high     core_minimize_containers_capabilities_assigned               coredns-9948d464-7xm7j
+   high     core_minimize_hostNetwork_containers                         aws-node-h7vgs
+   high     core_minimize_hostNetwork_containers                         aws-node-hfjh7
+   high     core_minimize_hostNetwork_containers                         kube-proxy-lmk99
+   high     core_minimize_hostNetwork_containers                         kube-proxy-sg6sk
+   high     core_minimize_hostPID_containers                             kube-bench-ip-10-20-20-70-nqx2k
+   high     core_minimize_hostPID_containers                             kube-bench-ip-10-20-21-152-qrvgb
+   high     core_minimize_hostpath_volume_mounts                         kube-bench-ip-10-20-20-70-nqx2k
+   high     core_minimize_hostpath_volume_mounts                         kube-bench-ip-10-20-21-152-qrvgb
+   high     core_minimize_hostpath_volume_mounts                         aws-node-h7vgs
+   high     core_minimize_hostpath_volume_mounts                         aws-node-hfjh7
+   high     core_minimize_hostpath_volume_mounts                         kube-proxy-lmk99
+   high     core_minimize_hostpath_volume_mounts                         kube-proxy-sg6sk
+   high     core_minimize_privileged_containers                          aws-node-h7vgs
+   high     core_minimize_privileged_containers                          aws-node-hfjh7
+   high     core_minimize_privileged_containers                          kube-proxy-lmk99
+   high     core_minimize_privileged_containers                          kube-proxy-sg6sk
+   high     core_seccomp_profile_docker_default                          kube-bench-ip-10-20-20-70-nqx2k
+
+Evidence saved in lab5/evidence/m1/after
+compliance
+kube-bench-ip-10-20-20-70.txt
+kube-bench-ip-10-20-21-152.txt
+prowler-aws-after.csv
+prowler-aws-after.html
+prowler-k8s-after.csv
+prowler-k8s-after.html
+trivy-image.txt
+trivy-manifest.json
+trivy-manifest.txt

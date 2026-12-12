@@ -1,0 +1,80 @@
+{
+  "policy": {
+    "name": "detect-public-admin-ports",
+    "resource": "aws.security-group",
+    "description": "RDP 3389, databases 3306/5432 and Docker API 2375/2376 must never be reachable from 0.0.0.0/0. NIST SP 800-53 SC-7\n",
+    "filters": [
+      {
+        "type": "ingress",
+        "IpProtocol": "tcp",
+        "Ports": [
+          3389,
+          3306,
+          5432,
+          2375,
+          2376
+        ],
+        "Cidr": {
+          "value": "0.0.0.0/0",
+          "key": "CidrIp"
+        }
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "09603002-7539-4495-a9a2-ae6270c244f3",
+    "start": 1795075310.8381977,
+    "end_time": 1795075310.8435733,
+    "duration": 0.00537562370300293
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/02-detect",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T09:01:50.839637",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T09:01:50.839648",
+      "Value": 0.0008389949798583984,
+      "Unit": "Seconds"
+    }
+  ]
+}

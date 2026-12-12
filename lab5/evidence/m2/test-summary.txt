@@ -1,0 +1,24 @@
+Alerts per rule (all namespaces, Falco default rules included):
+     37  [Warning] Shell in Co-note container (ORIGINAL colleague rule)
+      2  [Warning] Shell in Co-note container
+      2  [Critical] Sensitive file read in Co-note container
+      2  [Notice] Unexpected process in Co-note app container
+      1  [Error] Unexpected outbound connection from Co-note
+      1  [Error] Write below binary or config dir in Co-note container
+
+Where the ORIGINAL colleague rule fired (namespace | pod | command):
+      1  conote | falco-test | sh -c echo shell-test
+      1  conote | falco-test | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949800-z6ghb | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949801-zb9bb | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949802-ckwtv | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949803-s2ptn | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949804-r4jqs | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949805-8czlz | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949806-ldxm8 | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949807-zj874 | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949808-ct6jz | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949809-9jlms | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949810-mbs5v | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949811-2b9cg | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'
+      1  conote | auto-monitor-29949812-th2rw | sh -c wget -qO- http://conote-app.conote.svc:8080/health && echo ' health OK'

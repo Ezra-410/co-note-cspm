@@ -1,0 +1,79 @@
+{
+  "policy": {
+    "name": "aws-account-cloudtrail-not-multiregion",
+    "resource": "aws.account",
+    "description": "No multi-region CloudTrail trail with log validation. NIST AU-2/AU-12, CIS 3.1.",
+    "filters": [
+      {
+        "type": "check-cloudtrail",
+        "multi-region": true,
+        "file-digest": true,
+        "global-events": true,
+        "running": true
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "edfdfb95-a547-4697-ae7e-9b7ee5de5382",
+    "start": 1795074961.192681,
+    "end_time": 1795074972.1469917,
+    "duration": 10.954310655593872
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "iam.ListAccountAliases": 1,
+    "cloudtrail.DescribeTrails": 1,
+    "cloudtrail.GetTrailStatus": 1
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:12.146743",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:12.146756",
+      "Value": 10.941128969192505,
+      "Unit": "Seconds"
+    }
+  ]
+}

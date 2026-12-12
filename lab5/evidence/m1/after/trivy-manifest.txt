@@ -1,0 +1,16 @@
+
+Report Summary
+
+┌──────────────────────┬────────────┬───────────────────┐
+│        Target        │    Type    │ Misconfigurations │
+├──────────────────────┼────────────┼───────────────────┤
+│ 00-namespace.yaml    │ kubernetes │         0         │
+├──────────────────────┼────────────┼───────────────────┤
+│ 10-conote-app.yaml   │ kubernetes │         0         │
+├──────────────────────┼────────────┼───────────────────┤
+│ 20-auto-monitor.yaml │ kubernetes │         0         │
+└──────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+

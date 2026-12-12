@@ -1,0 +1,87 @@
+{
+  "policy": {
+    "name": "aws-default-sg-has-rules",
+    "resource": "aws.security-group",
+    "description": "The default security group must not allow traffic (CIS 5.4).",
+    "filters": [
+      {
+        "GroupName": "default"
+      },
+      {
+        "or": [
+          {
+            "type": "value",
+            "key": "length(IpPermissions)",
+            "op": "gt",
+            "value": 0
+          },
+          {
+            "type": "value",
+            "key": "length(IpPermissionsEgress)",
+            "op": "gt",
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "a90c714f-8706-48d6-8375-27b11c3439a9",
+    "start": 1795074982.0202205,
+    "end_time": 1795074982.022989,
+    "duration": 0.0027685165405273438
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {},
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:22.022308",
+      "Value": 1,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:22.022321",
+      "Value": 0.001443624496459961,
+      "Unit": "Seconds"
+    }
+  ]
+}

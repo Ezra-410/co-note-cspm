@@ -1,0 +1,84 @@
+{
+  "policy": {
+    "name": "detect-public-s3-access-block-disabled",
+    "resource": "aws.s3",
+    "description": "Identify S3 buckets without all four public access blocking controls enabled. NIST SP 800-53 AC-3 / AC-21 - CIS AWS 2.1.4\n",
+    "filters": [
+      {
+        "type": "check-public-block"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "7b860eee-bd27-49b3-a21a-c9315a916d96",
+    "start": 1795074919.5905201,
+    "end_time": 1795074934.263738,
+    "duration": 14.6732177734375
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "s3.ListBuckets": 1,
+    "s3.GetBucketLocation": 4,
+    "s3.GetBucketTagging": 4,
+    "s3.GetBucketPolicy": 4,
+    "s3.GetBucketAcl": 4,
+    "s3.GetBucketReplication": 4,
+    "s3.GetBucketVersioning": 4,
+    "s3.GetBucketWebsite": 4,
+    "s3.GetBucketLogging": 4,
+    "s3.GetBucketNotificationConfiguration": 4,
+    "s3.GetBucketLifecycleConfiguration": 4,
+    "s3.GetPublicAccessBlock": 4
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:55:34.263442",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:55:34.263457",
+      "Value": 14.672212362289429,
+      "Unit": "Seconds"
+    }
+  ]
+}

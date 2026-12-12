@@ -1,0 +1,73 @@
+{
+  "policy": {
+    "name": "aws-ebs-unencrypted",
+    "resource": "aws.ebs",
+    "description": "Unencrypted EBS volume. NIST SC-28, CIS 2.2.1.",
+    "filters": [
+      {
+        "Encrypted": false
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "2c4a0628-aa56-4396-8410-5a71bace9fbb",
+    "start": 1795074940.306647,
+    "end_time": 1795074942.8231308,
+    "duration": 2.516483783721924
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "ec2.DescribeVolumes": 1
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:55:42.822872",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:55:42.822890",
+      "Value": 2.5154519081115723,
+      "Unit": "Seconds"
+    }
+  ]
+}

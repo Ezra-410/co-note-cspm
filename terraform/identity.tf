@@ -12,7 +12,7 @@
 #                          Actions workflow, via OIDC (no stored AWS keys).
 # =============================================================================
 locals {
-  admin_arn = "arn:${data.aws_partition.current.partition}:iam::${local.acct}:user/${var.admin_user_name}"
+  admin_arn  = "arn:${data.aws_partition.current.partition}:iam::${local.acct}:user/${var.admin_user_name}"
   aws_policy = "arn:${data.aws_partition.current.partition}:iam::aws:policy"
 }
 

@@ -1,0 +1,37 @@
+{
+  "index_patterns": ["conote-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_replicas": 0,
+      "index.default_pipeline": "conote-ingest",
+      "index.mapping.total_fields.limit": 3000,
+      "index.mapping.ignore_malformed": true
+    },
+    "mappings": {
+      "dynamic_templates": [
+        { "strings_as_keyword": { "match_mapping_type": "string", "mapping": { "type": "keyword", "ignore_above": 2048 } } }
+      ],
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "message":    { "type": "text" },
+        "event": { "properties": {
+          "ingested": { "type": "date" }, "latency_ms": { "type": "long" },
+          "dataset": { "type": "keyword" }, "action": { "type": "keyword" }, "outcome": { "type": "keyword" } } },
+        "source":      { "properties": { "ip": { "type": "ip" }, "port": { "type": "long" } } },
+        "destination": { "properties": { "ip": { "type": "ip" }, "port": { "type": "long" } } },
+        "user":        { "properties": { "name": { "type": "keyword" } } },
+        "ct": { "properties": {
+          "requestParameters": { "type": "flattened" }, "responseElements": { "type": "flattened" },
+          "additionalEventData": { "type": "flattened" }, "serviceEventDetails": { "type": "flattened" },
+          "resources": { "type": "flattened" } } },
+        "k8saudit": { "properties": {
+          "requestObject": { "type": "flattened" }, "responseObject": { "type": "flattened" },
+          "annotations": { "type": "flattened" }, "impersonatedUser": { "type": "flattened" },
+          "user": { "properties": { "extra": { "type": "flattened" } } } } },
+        "falco": { "properties": { "output_fields": { "type": "flattened" }, "time": { "type": "date_nanos" } } },
+        "waf":   { "type": "flattened" }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "policy": {
+    "name": "aws-s3-no-default-encryption",
+    "resource": "aws.s3",
+    "description": "Bucket without default server-side encryption. NIST SC-28.",
+    "filters": [
+      {
+        "type": "bucket-encryption",
+        "state": false
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "248f14e1-e094-49f0-bdb9-3b0a12fa4699",
+    "start": 1795074934.2909892,
+    "end_time": 1795074940.3053317,
+    "duration": 6.014342546463013
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "s3.GetBucketEncryption": 4
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:55:40.305058",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:55:40.305072",
+      "Value": 6.0134265422821045,
+      "Unit": "Seconds"
+    }
+  ]
+}

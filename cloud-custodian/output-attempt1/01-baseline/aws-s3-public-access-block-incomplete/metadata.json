@@ -1,0 +1,73 @@
+{
+  "policy": {
+    "name": "aws-s3-public-access-block-incomplete",
+    "resource": "aws.s3",
+    "description": "Any of the 4 public access block settings off or missing. NIST AC-3.",
+    "filters": [
+      {
+        "type": "check-public-block"
+      }
+    ]
+  },
+  "version": "0.9.53",
+  "execution": {
+    "id": "a05a68f2-4dee-4e91-8a26-c3c90d8413b8",
+    "start": 1795074975.6139643,
+    "end_time": 1795074982.0147989,
+    "duration": 6.400834560394287
+  },
+  "config": {
+    "region": "eu-west-1",
+    "regions": [
+      "eu-west-1"
+    ],
+    "cache": "~/.cache/cloud-custodian.cache",
+    "vars_file": null,
+    "profile": null,
+    "account_id": "093397426920",
+    "assume_role": null,
+    "session_policy": null,
+    "external_id": null,
+    "log_group": null,
+    "tracer": null,
+    "metrics_enabled": null,
+    "metrics": null,
+    "output_dir": "output/01-baseline",
+    "cache_period": 15,
+    "dryrun": true,
+    "authorization_file": null,
+    "subparser": "run",
+    "config": null,
+    "configs": [
+      "policies/security-baseline.yml",
+      "policies/aws/encryption.yml",
+      "policies/aws/identity.yml",
+      "policies/aws/public-exposure.yml"
+    ],
+    "policy_filters": [],
+    "resource_types": [],
+    "verbose": null,
+    "quiet": null,
+    "debug": false,
+    "skip_validation": false,
+    "command": "c7n.commands.run"
+  },
+  "sys-stats": {},
+  "api-stats": {
+    "s3.GetPublicAccessBlock": 4
+  },
+  "metrics": [
+    {
+      "MetricName": "ResourceCount",
+      "Timestamp": "2026-11-19T08:56:22.014469",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "ResourceTime",
+      "Timestamp": "2026-11-19T08:56:22.014488",
+      "Value": 6.39980673789978,
+      "Unit": "Seconds"
+    }
+  ]
+}

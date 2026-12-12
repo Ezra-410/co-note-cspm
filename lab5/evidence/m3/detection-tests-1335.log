@@ -1,0 +1,13 @@
+[13:35:30Z] my public IP=143.105.152.107  node public IP=3.249.193.16
+[13:35:30Z] D6/D7 step 1: 25 connection probes to node port 22 (rejected by the security group)
+[13:36:27Z] D1 Practical Challenge 3: temporary SG, open tcp/22 to 0.0.0.0/0, then revoke + delete
+[13:36:34Z]   opened 22/0.0.0.0/0 on sg-060d8c81bb7baf223
+[13:36:42Z]   revoked
+[13:36:49Z]   deleted sg-060d8c81bb7baf223
+[13:36:49Z] D2: attempt to delete a (non-existent) log group - logged by CloudTrail even though it fails
+[13:36:59Z] D7 step 2: API call from the same IP (CloudTrail)
+[13:37:02Z] D3 + D5 + D8: kubectl exec with a shell into the Co-note app (Falco R1 Warning)
+[13:37:06Z] D4: read a secret's metadata (value not printed)
+[13:37:10Z] D9: harmless annotation on the Falco DaemonSet, then removed
+[13:37:16Z]   done
+[13:37:16Z] ALL TESTS SENT. Wait ~15 min (CloudTrail ~7 min, flow logs ~11 min) then: python3 detections/alerts_report.py 1

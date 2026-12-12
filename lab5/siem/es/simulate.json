@@ -1,0 +1,12 @@
+{ "docs": [
+  { "_source": { "@timestamp": "2026-12-12T12:00:05.000Z", "event": { "dataset": "conote.cloudtrail" },
+    "message": "{\"eventTime\":\"2026-12-12T12:00:00Z\",\"eventName\":\"AuthorizeSecurityGroupIngress\",\"sourceIPAddress\":\"203.0.113.10\",\"userIdentity\":{\"arn\":\"arn:aws:sts::111122223333:assumed-role/conote-admin/lab5\"},\"requestParameters\":{\"groupId\":\"sg-0example\",\"ipPermissions\":{\"items\":[{\"fromPort\":22,\"toPort\":22,\"ipRanges\":{\"items\":[{\"cidrIp\":\"0.0.0.0/0\"}]}}]}}}" } },
+  { "_source": { "@timestamp": "2026-12-12T12:00:05.000Z", "event": { "dataset": "conote.k8saudit" },
+    "message": "{\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"arn:aws:sts::111122223333:assumed-role/conote-admin/lab5\"},\"sourceIPs\":[\"203.0.113.10\"],\"objectRef\":{\"resource\":\"pods\",\"subresource\":\"exec\",\"namespace\":\"conote\",\"name\":\"conote-app-example\"},\"requestReceivedTimestamp\":\"2026-12-12T12:00:01.123456Z\"}" } },
+  { "_source": { "@timestamp": "2026-12-12T12:00:05.000Z", "event": { "dataset": "conote.k8saudit" },
+    "message": "{\"stage\":\"ResponseComplete\",\"verb\":\"list\",\"user\":{\"username\":\"system:serviceaccount:kube-system:coredns\"},\"objectRef\":{\"resource\":\"endpointslices\"},\"requestReceivedTimestamp\":\"2026-12-12T12:00:01Z\"}" } },
+  { "_source": { "@timestamp": "2026-12-12T12:00:05.000Z", "event": { "dataset": "conote.falco" },
+    "message": "{\"rule\":\"Shell in Co-note container\",\"priority\":\"Warning\",\"time\":\"2026-12-12T12:00:02.123456789Z\",\"output_fields\":{\"k8s.ns.name\":\"conote\",\"k8s.pod.name\":\"conote-app-example\",\"proc.name\":\"sh\",\"proc.cmdline\":\"sh -c id\",\"container.id\":\"abc123\",\"container.image.repository\":\"example/conote/app\"},\"tags\":[\"conote\",\"T1059.004\"]}" } },
+  { "_source": { "@timestamp": "2026-12-12T12:00:05.000Z", "event": { "dataset": "conote.vpcflow" },
+    "message": "2 111122223333 eni-0example 198.51.100.7 10.20.20.70 51515 22 6 1 60 1765540800 1765540860 REJECT OK" } }
+] }

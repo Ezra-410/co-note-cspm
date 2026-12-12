@@ -12,7 +12,8 @@
 # lab exception EXC-L02 (alert content contains no secrets).
 # =============================================================================
 resource "aws_sns_topic" "alerts" {
-  name = "CoNote-CSPM-Alerts"
+  kms_master_key_id = aws_kms_key.monitoring.arn
+  name              = "CoNote-CSPM-Alerts"
 }
 
 resource "aws_sns_topic_subscription" "email" {
