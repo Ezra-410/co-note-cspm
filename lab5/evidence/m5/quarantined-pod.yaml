@@ -1,0 +1,124 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-12-13T00:53:39Z"
+  generation: 1
+  labels:
+    conote.io/quarantined: "true"
+    conote.io/quarantined-at: 20261213T005444Z
+    topology.kubernetes.io/region: eu-west-1
+    topology.kubernetes.io/zone: eu-west-1a
+  name: conote-sim-victim
+  namespace: conote
+  resourceVersion: "713126"
+  uid: e9b508d2-6164-4489-8c2d-64df0fff74f8
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - sleep
+    - "900"
+    image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:1.0.1
+    imagePullPolicy: IfNotPresent
+    name: conote
+    resources: {}
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: ip-10-20-20-20.eu-west-1.compute.internal
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    runAsGroup: 10001
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: conote-app
+  serviceAccountName: conote-app
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - emptyDir:
+      sizeLimit: 16Mi
+    name: tmp
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-13T00:53:40Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-13T00:53:39Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-13T00:53:40Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-13T00:53:40Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-13T00:53:39Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://e5e3f176afa4736b945956f794876085bb13935582b55a9d7914f8bfe8366912
+    image: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app:1.0.1
+    imageID: 093397426920.dkr.ecr.eu-west-1.amazonaws.com/conote/app@sha256:93faa38591e6c9b5cca361b3bd69c33caaa6e3873d3831acaad97e504377011e
+    lastState: {}
+    name: conote
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-13T00:53:40Z"
+    user:
+      linux:
+        gid: 10001
+        supplementalGroups:
+        - 10001
+        uid: 10001
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+  hostIP: 10.20.20.20
+  hostIPs:
+  - ip: 10.20.20.20
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.20.20.102
+  podIPs:
+  - ip: 10.20.20.102
+  qosClass: BestEffort
+  resources: {}
+  startTime: "2026-12-13T00:53:39Z"
